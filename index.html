@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sean Quadros | Marketing & Tecnologia</title>
+    <meta name="description" content="Portfolio de Sean Quadros. Especialista em Marketing e Tecnologia, Webdesign de alta performance, B2B Growth e Operações."/>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css"/>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        zinc: {
+                            50: "#fafafa",
+                            100: "#f4f4f5",
+                            200: "#e4e4e7",
+                            300: "#d4d4d8",
+                            400: "#a1a1aa",
+                            500: "#71717a",
+                            600: "#52525b",
+                            700: "#3f3f46",
+                            800: "#27272a",
+                            900: "#18181b",
+                            950: "#09090b",
+                        }
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #fafafa;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="antialiased text-zinc-200 overflow-x-hidden selection:bg-zinc-100 selection:text-zinc-900">
+
+    <!-- Header / Navigation -->
+    <nav class="bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900 fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-4">
+        <div class="font-sans text-sm font-semibold tracking-widest text-zinc-50 uppercase">
+            SEAN QUADROS
+        </div>
+        <div class="hidden md:flex gap-8 items-center">
+            <span class="text-zinc-500 font-mono text-xs tracking-wider hidden lg:inline">LOAD: <span id="cpuLoad" class="text-zinc-300">0.00</span>ms</span>
+            <a id="statusTime" class="text-zinc-50 font-medium font-mono text-xs tracking-wider" href="#">SYSTEM: ACTIVE</a>
+            <a class="text-zinc-400 hover:text-zinc-50 transition-colors font-mono text-xs tracking-wider" href="#services">SERVICES</a>
+            <a class="text-zinc-400 hover:text-zinc-50 transition-colors font-mono text-xs tracking-wider" href="#portfolio">CASES</a>
+        </div>
+        <button class="md:hidden focus:outline-none focus:ring-2 focus:ring-zinc-500 rounded p-1" aria-label="Abrir menu de navegação">
+            <span class="material-symbols-outlined text-zinc-50 cursor-pointer block">menu</span>
+        </button>
+    </nav>
+
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section class="min-h-[75vh] flex flex-col justify-center px-6 md:px-12 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="inline-block w-2 h-2 rounded-full bg-zinc-50 animate-pulse"></span>
+                        <span class="font-mono text-xs text-zinc-400 uppercase tracking-widest">OFFICIAL PORTFOLIO // V2.0</span>
+                    </div>
+                    <h1 class="text-4xl md:text-7xl font-extrabold text-zinc-50 uppercase tracking-tight mb-4 leading-none">
+                        SEAN QUADROS
+                    </h1>
+                    <p class="font-mono text-lg md:text-xl text-zinc-400 tracking-wider mb-12 uppercase">
+                        Marketing &amp; Tecnologia de Alta Performance
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#services" class="bg-zinc-50 text-zinc-950 font-semibold px-6 py-3.5 rounded-md hover:bg-zinc-200 active:scale-95 transition-all text-center text-sm uppercase tracking-wider">
+                            Ver Serviços
+                        </a>
+                        <a href="#portfolio" class="border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:text-zinc-50 text-zinc-300 font-semibold px-6 py-3.5 rounded-md transition-all text-center text-sm uppercase tracking-wider">
+                            Explorar Casos
+                        </a>
+                    </div>
+                </div>
+                <!-- Node animation container -->
+                <div class="relative w-full h-[450px] md:h-[600px] flex items-center justify-center">
+                    <canvas id="obsidianNodes" class="w-full h-full max-w-full max-h-full"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-24 px-6 md:px-12 border-t border-zinc-900" id="services">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center gap-3 mb-16">
+                    <span class="font-mono text-sm text-zinc-400">01 /</span>
+                    <h2 class="text-xl font-bold tracking-widest text-zinc-50 uppercase">SERVIÇOS DE CORE</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Service 1 -->
+                    <div class="border border-zinc-800 bg-zinc-950 p-8 rounded-lg hover:border-zinc-700 transition-all duration-200">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="font-mono text-xs text-zinc-500">01</span>
+                            <span class="material-symbols-outlined text-zinc-400">terminal</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-50 uppercase mb-3">Webdesign</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">Interfaces limpas, rápidas e focadas em conversão, alinhadas aos mais altos padrões técnicos.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">UI/UX</span>
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">PERFORMANCE</span>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="border border-zinc-800 bg-zinc-950 p-8 rounded-lg hover:border-zinc-700 transition-all duration-200">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="font-mono text-xs text-zinc-500">02</span>
+                            <span class="material-symbols-outlined text-zinc-400">query_stats</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-50 uppercase mb-3">Estratégia</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">Planejamento analítico e arquitetura de dados para posicionamento de mercado e escalabilidade de vendas.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">ANALYTICS</span>
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">MARKET-FIT</span>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="border border-zinc-800 bg-zinc-950 p-8 rounded-lg hover:border-zinc-700 transition-all duration-200">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="font-mono text-xs text-zinc-500">03</span>
+                            <span class="material-symbols-outlined text-zinc-400">trending_up</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-50 uppercase mb-3">B2B Growth</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">Geração e aceleração de pipeline comercial estruturado para negócios corporativos.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">LEAD-GEN</span>
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">CRM</span>
+                        </div>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="border border-zinc-800 bg-zinc-950 p-8 rounded-lg hover:border-zinc-700 transition-all duration-200">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="font-mono text-xs text-zinc-500">04</span>
+                            <span class="material-symbols-outlined text-zinc-400">settings_input_component</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-50 uppercase mb-3">Operações</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">Otimização de fluxos de trabalho operacionais e infraestrutura de tecnologia de marketing.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">AUTOMATION</span>
+                            <span class="border border-zinc-800 px-2.5 py-1 rounded text-xs font-mono text-zinc-300 bg-zinc-900/30">OPS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Section -->
+        <section class="py-24 px-6 md:px-12 bg-zinc-950 border-t border-zinc-900" id="portfolio">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-sm text-zinc-400">02 /</span>
+                        <h2 class="text-xl font-bold tracking-widest text-zinc-50 uppercase">CASOS EM DESTAQUE</h2>
+                    </div>
+                    <div class="font-mono text-xs text-zinc-500 uppercase">
+                        PROJETO: 01_OF_04
+                    </div>
+                </div>
+
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-900/20 group">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Content -->
+                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-800">
+                            <div>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <span class="font-mono text-xs text-zinc-400 px-2 py-0.5 border border-zinc-800 rounded">CASE STUDY</span>
+                                    <span class="inline-block w-2.5 h-2.5 bg-green-500 rounded-full"></span>
+                                </div>
+                                <h3 class="text-2xl md:text-4xl font-bold text-zinc-50 uppercase tracking-tight mb-4">
+                                    FGM Dental Group
+                                </h3>
+                                <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-8">
+                                    Desenvolvimento de ecossistema digital corporativo completo utilizando WordPress, JetEngine e Elementor. Foco absoluto em performance técnica de nível empresarial, arquitetura de dados dinâmica e otimização de SEO para líderes de mercado.
+                                </p>
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Stack</p>
+                                        <p class="text-sm font-semibold text-zinc-100">WP + JetEngine</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Dados</p>
+                                        <p class="text-sm font-semibold text-zinc-100">Dinâmicos</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Velocidade</p>
+                                        <p class="text-sm font-semibold text-zinc-100">98/100 PSI</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="case-fgm.html" class="inline-flex items-center justify-between bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-bold px-6 py-3.5 rounded-md text-sm uppercase tracking-wider transition-all w-full sm:w-fit active:scale-95">
+                                ABRIR CASO COMPLETO
+                                <span class="material-symbols-outlined ml-4 text-zinc-950">arrow_right_alt</span>
+                            </a>
+                            <!-- Visual/Image Mockup (Evolution V1 to V2) -->
+                        <div class="w-full lg:w-2/5 min-h-[350px] bg-zinc-950 flex items-center justify-center p-6 relative overflow-hidden">
+                            <!-- Background Grid -->
+                            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(rgba(34, 197, 94, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 197, 94, 0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                            
+                            <!-- V1 Legado (Back Card) -->
+                            <div class="absolute left-6 bottom-8 w-44 md:w-52 aspect-[4/3] rounded-lg border border-zinc-800 bg-zinc-900 overflow-hidden opacity-40 shadow-xl transition-all duration-500 group-hover:translate-x-[-10px] group-hover:scale-95">
+                                <img src="FGM Dental Group/Site v1.webp" alt="FGM Site V1 Legado" class="w-full h-full object-cover filter grayscale sepia">
+                                <div class="absolute inset-0 bg-zinc-950/20"></div>
+                                <div class="absolute top-2 left-2 bg-zinc-950/80 border border-zinc-800 text-[8px] font-mono text-zinc-500 px-1.5 py-0.5 rounded">
+                                    V1: LEGADO
+                                </div>
+                            </div>
+                            
+                            <!-- V2 Otimizado (Front Card) -->
+                            <div class="absolute right-6 top-8 w-56 md:w-64 aspect-[4/3] rounded-lg border border-green-500/30 bg-zinc-900 overflow-hidden shadow-2xl z-10 transition-all duration-500 group-hover:translate-y-[-5px] group-hover:scale-102 group-hover:border-green-500/60">
+                                <img src="FGM Dental Group/Site v2.png" alt="FGM Site V2 Otimizado" class="w-full h-full object-cover">
+                                <div class="absolute top-2 right-2 bg-green-950/85 border border-green-500/40 text-[8px] font-mono text-green-400 px-1.5 py-0.5 rounded flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                                    V2: 98/100 PSI
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 02_OF_04: Salesforce CRM & RevOps -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-900/20 group mt-12">
+                    <div class="flex flex-col lg:flex-row-reverse">
+                        <!-- Content -->
+                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-zinc-800">
+                            <div>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <span class="font-mono text-xs text-zinc-400 px-2 py-0.5 border border-zinc-800 rounded">CASE STUDY</span>
+                                    <span class="inline-block w-2.5 h-2.5 bg-purple-500 rounded-full animate-pulse"></span>
+                                </div>
+                                <h3 class="text-2xl md:text-4xl font-bold text-zinc-50 uppercase tracking-tight mb-4">
+                                    Salesforce CRM & RevOps
+                                </h3>
+                                <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-8">
+                                    Liderança na implementação da cultura CRM-First em 5 divisões de negócios. Integração inédita de dados de Marketing, Vendas, Educação Clínica e Relacionamento. Redefinição de processos sob o framework de RevOps para maximizar a conversão de canais comerciais.
+                                </p>
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Impacto</p>
+                                        <p class="text-sm font-semibold text-zinc-100">+180% Adoção</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Resultados</p>
+                                        <p class="text-sm font-semibold text-zinc-100">2x Recordes</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Modelo</p>
+                                        <p class="text-sm font-semibold text-zinc-100">RevOps First</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-zinc-500 font-mono text-xs uppercase tracking-wider">
+                                PROJETO: 02_OF_04 // TRANSFORMAÇÃO DIGITAL
+                            </div>
+                        </div>
+                        <!-- Visual/Dashboard Mockup (CSS-based) -->
+                        <div class="w-full lg:w-2/5 min-h-[300px] bg-zinc-950 flex flex-col items-center justify-center p-8 relative overflow-hidden">
+                            <!-- Cyber dashboard card -->
+                            <div class="border border-zinc-800 bg-zinc-900/60 backdrop-blur-md rounded-lg p-6 w-full max-w-sm relative z-10 shadow-2xl">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                                        <span class="font-mono text-[10px] text-zinc-400 tracking-wider">SALESFORCE PIPELINE</span>
+                                    </div>
+                                    <span class="font-mono text-[10px] text-purple-400">ACTIVE</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-xs text-zinc-400 mb-1">
+                                            <span>MQL conversion rate</span>
+                                            <span class="text-zinc-200 font-bold">+24.8%</span>
+                                        </div>
+                                        <div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full" style="width: 82%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2 pt-2">
+                                        <div class="border border-zinc-800/80 bg-zinc-950/40 p-3 rounded">
+                                            <span class="block font-mono text-[9px] text-zinc-500 uppercase">Adoção Comercial</span>
+                                            <span class="text-sm font-bold text-zinc-100">92.4%</span>
+                                        </div>
+                                        <div class="border border-zinc-800/80 bg-zinc-950/40 p-3 rounded">
+                                            <span class="block font-mono text-[9px] text-zinc-500 uppercase">Processos auto.</span>
+                                            <span class="text-sm font-bold text-zinc-100">14 Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Background grid effect -->
+                            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: linear-gradient(rgba(120, 119, 198, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 119, 198, 0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 03_OF_04: Costa Faria B2B Positioning -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-900/20 group mt-12">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Content -->
+                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-800">
+                            <div>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <span class="font-mono text-xs text-zinc-400 px-2 py-0.5 border border-zinc-800 rounded">CASE STUDY</span>
+                                    <span class="inline-block w-2.5 h-2.5 bg-cyan-500 rounded-full"></span>
+                                </div>
+                                <h3 class="text-2xl md:text-4xl font-bold text-zinc-50 uppercase tracking-tight mb-4">
+                                    Costa Faria & Pão de Queijo Mineirinho
+                                </h3>
+                                <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-8">
+                                    Estruturação do marketing na holding e criação do Manual do Colaborador diagramado no InDesign. Liderança no desenvolvimento do novo Site Institucional do Pão de Queijo Mineirinho junto à agência digital, integrando canais de atração B2B e campanhas de frota plotada.
+                                </p>
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Diagramação</p>
+                                        <p class="text-sm font-semibold text-zinc-100">Adobe InDesign</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Site B2B</p>
+                                        <p class="text-sm font-semibold text-zinc-100">Mineirinho Web</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Aprovação</p>
+                                        <p class="text-sm font-semibold text-zinc-100">100% Diretoria</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-zinc-500 font-mono text-xs uppercase tracking-wider">
+                                PROJETO: 03_OF_04 // BRANDING B2B
+                            </div>
+                        </div>
+                        <!-- Visual Mockup (Handbook & Website Overlapping) -->
+                        <div class="w-full lg:w-2/5 min-h-[350px] bg-zinc-950 flex items-center justify-center p-6 relative overflow-hidden">
+                            <!-- Background neon glow -->
+                            <div class="absolute w-40 h-40 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                            
+                            <!-- Handbook Mockup (Back Card) -->
+                            <div class="absolute left-6 bottom-6 w-36 h-48 border border-zinc-800 bg-zinc-900 rounded p-4 flex flex-col justify-between shadow-xl transition-all duration-500 group-hover:-rotate-3 group-hover:scale-95">
+                                <div>
+                                    <div class="h-1 w-6 bg-cyan-400 mb-4"></div>
+                                    <span class="block font-mono text-[8px] text-zinc-500 uppercase tracking-widest mb-1">COSTA FARIA</span>
+                                    <h4 class="text-zinc-200 font-extrabold uppercase text-[10px] leading-tight mb-1">MANUAL DO COLABORADOR</h4>
+                                    <p class="text-zinc-500 text-[8px]">InDesign Diagramming</p>
+                                </div>
+                                <div class="flex justify-between items-center text-[7px] font-mono text-zinc-500 border-t border-zinc-800 pt-2">
+                                    <span>V1.0 // B2B</span>
+                                    <span class="material-symbols-outlined text-[10px] text-cyan-400">auto_stories</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Site institucional Preview (Front Browser Card) -->
+                            <div class="absolute right-6 top-6 w-56 md:w-64 aspect-[4/3] rounded-lg border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl z-10 transition-all duration-500 group-hover:translate-x-2 group-hover:-translate-y-1 group-hover:scale-102">
+                                <!-- Browser Header -->
+                                <div class="bg-zinc-900 border-b border-zinc-800 px-3 py-1.5 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                                    <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                                    <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                                    <span class="text-[8px] font-mono text-zinc-500 ml-2">mineirinho.com.br</span>
+                                </div>
+                                <div class="w-full h-full relative group/img bg-zinc-900">
+                                    <img src="Pão de Queijo Mineirinho/Site institucional 1.webp" alt="Pão de Queijo Mineirinho Website" class="w-full h-full object-cover object-top transition-all duration-1000 group-hover/img:object-bottom">
+                                    <div class="absolute bottom-2 left-2 bg-cyan-950/80 border border-cyan-500/30 text-[8px] font-mono text-cyan-400 px-1.5 py-0.5 rounded">
+                                        SITE INSTITUCIONAL B2B
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 04_OF_04: Palácio Snooker Pub -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-900/20 group mt-12">
+                    <div class="flex flex-col lg:flex-row-reverse">
+                        <!-- Content -->
+                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-zinc-800">
+                            <div>
+                                <div class="flex items-center gap-3 mb-6">
+                                    <span class="font-mono text-xs text-zinc-400 px-2 py-0.5 border border-zinc-800 rounded">CASE STUDY</span>
+                                    <span class="inline-block w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+                                </div>
+                                <h3 class="text-2xl md:text-4xl font-bold text-zinc-50 uppercase tracking-tight mb-4">
+                                    Palácio Snooker Pub
+                                </h3>
+                                <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-8">
+                                    Estratégia completa de tráfego de performance (Meta Ads), criação de flyers promocionais de alta conversão e automação do funil de reservas que lotou a casa para shows de bandas nacionais renomadas.
+                                </p>
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Mídia Paga</p>
+                                        <p class="text-sm font-semibold text-zinc-100">Meta Ads</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Direção Visual</p>
+                                        <p class="text-sm font-semibold text-zinc-100">Flyers Art</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-mono text-xs text-zinc-500 mb-1">Reservas</p>
+                                        <p class="text-sm font-semibold text-zinc-100">+350% Growth</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-zinc-500 font-mono text-xs uppercase tracking-wider">
+                                PROJETO: 04_OF_04 // GROWTH & TRAFFIC
+                            </div>
+                        </div>
+                        <!-- Visual Mockup (Mobile Ad preview with real flyers) -->
+                        <div class="w-full lg:w-2/5 min-h-[350px] bg-zinc-950 flex items-center justify-center p-6 relative overflow-hidden">
+                            <!-- Background neon glow -->
+                            <div class="absolute w-36 h-36 bg-red-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                            
+                            <!-- Background Flyer (Back Card) -->
+                            <div class="absolute left-6 bottom-6 w-36 h-48 rounded-lg border border-zinc-800 bg-zinc-900 overflow-hidden opacity-30 shadow-xl rotate-[-6deg] transition-all duration-500 group-hover:rotate-[-10deg] group-hover:scale-95">
+                                <img src="Palacio Snooker Pub/Flyers nov-2019.webp" alt="Palácio Snooker Pub Flyer 2" class="w-full h-full object-cover">
+                            </div>
+                            
+                            <!-- Mobile Ad Frame (Front) -->
+                            <div class="absolute right-10 w-48 h-72 border border-zinc-800 bg-zinc-950 rounded-2xl p-3 flex flex-col justify-between shadow-2xl z-10 transition-all duration-500 group-hover:scale-105 group-hover:rotate-2">
+                                <div class="h-44 w-full bg-zinc-900 rounded-lg relative overflow-hidden">
+                                    <!-- Real Flyer Image -->
+                                    <img src="Palacio Snooker Pub/Flyers out-2019.webp" alt="Palácio Snooker Pub Event Flyer" class="w-full h-full object-cover">
+                                    <!-- Sold Out Neon Badge -->
+                                    <div class="absolute inset-0 bg-zinc-950/30 flex items-center justify-center z-20">
+                                        <span class="border border-red-500/80 bg-red-950/70 backdrop-blur-xs text-red-400 font-extrabold text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-md shadow-[0_0_15px_rgba(239,68,68,0.3)] animate-pulse rotate-12">
+                                            SOLD OUT_
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-1.5 pt-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] text-zinc-400 font-mono">RESERVAS ONLINE</span>
+                                        <span class="text-[9px] text-green-400 font-mono">100% LOTADO</span>
+                                    </div>
+                                    <div class="h-6 w-full bg-zinc-900 border border-zinc-800 rounded flex items-center justify-center">
+                                        <span class="text-[8px] text-zinc-500 uppercase tracking-widest font-bold font-mono">META ADS ACTIVE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technical Audits Grid -->
+        <section class="py-12 px-6 md:px-12 border-y border-zinc-900 bg-zinc-950/40">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-zinc-400">check_circle</span>
+                    <span class="font-mono text-xs text-zinc-300">SEO AUDIT: PASSED</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-zinc-400">speed</span>
+                    <span class="font-mono text-xs text-zinc-300">CORE VITALS: OPTIMIZED</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-zinc-400">security</span>
+                    <span class="font-mono text-xs text-zinc-300">SECURITY: SSL_EV PRO</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 px-6 md:px-12">
+            <div class="max-w-3xl mx-auto border border-zinc-800 bg-zinc-950 p-8 md:p-16 rounded-xl text-center">
+                <h2 class="text-2xl md:text-4xl font-extrabold text-zinc-50 uppercase tracking-tight mb-4">
+                    Inicie uma Auditoria Técnica
+                </h2>
+                <p class="text-zinc-400 text-sm md:text-base mb-8 max-w-lg mx-auto leading-relaxed">
+                    Identifique gargalos estruturais e otimize o ecossistema digital da sua empresa hoje mesmo.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <input class="border border-zinc-800 bg-zinc-900 rounded-md px-4 py-3 font-sans text-sm text-zinc-100 focus:border-zinc-500 outline-none w-full sm:max-w-xs" placeholder="Seu email comercial" type="email"/>
+                    <button class="bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-bold px-6 py-3 rounded-md text-sm uppercase tracking-wider transition-all">
+                        Enviar Requisito
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 w-full py-12 px-6 md:px-12">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="font-sans text-sm font-semibold tracking-widest text-zinc-50 uppercase">
+                SEAN QUADROS // PORTFOLIO
+            </div>
+            <div class="flex gap-6">
+                <a class="text-zinc-400 hover:text-zinc-50 transition-colors font-mono text-xs uppercase" href="https://linkedin.com" target="_blank">LINKEDIN</a>
+                <a class="text-zinc-400 hover:text-zinc-50 transition-colors font-mono text-xs uppercase" href="https://instagram.com" target="_blank">INSTAGRAM</a>
+            </div>
+            <div class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">
+                VERSION: 2.1.0 // MINIMAL
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
