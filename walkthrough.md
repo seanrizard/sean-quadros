@@ -25,3 +25,16 @@ Here is a summary of the implementation:
 - Accordion toggle to smoothly expand/collapse details for each portfolio case row.
 - Real-time simulated system clock counting system activity in hours, minutes, and seconds.
 - Interactive glow-sphere drift that reacts dynamically to mouse coordinates.
+
+## Bug Fixes & UX Consistency Updates
+
+### 1. FGM Dental Group Case Layout Fix
+- Resolved a div nesting bug in [index.html](file:///home/bazzite/Área de trabalho/Site Sean/index.html) where the case study visual mockup section was nested inside the text content block.
+- Moving the mockup div out of the content block restored the side-by-side flex layout on desktop/large screens, making sure it displays beautifully and matches the layouts of the other case studies on the home page.
+
+### 2. Case Page Header Consistency
+- Updated the header of the case study page [case-fgm.html](file:///home/bazzite/Área de trabalho/Site Sean/case-fgm.html) to perfectly match the design, branding, and typography of the home page.
+- Replaced the placeholder `"SQ // TECH_MKT"` with `"SEAN QUADROS"` as a back-link to the home page, and replaced the simple dot status with the load speed indicator and active system clock.
+- Linked `app.js` to the case details page to automatically drive the load times and clock simulation in the header.
+- Added missing Google Font imports (`Inter`, `JetBrains Mono`, `Material Symbols Outlined`) to ensure consistent typography.
+- Updated main layout top padding in `case-fgm.html` to align correctly under the fixed header.

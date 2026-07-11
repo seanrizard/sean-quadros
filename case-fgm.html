@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     
     <style>
         /* --- Theme Variables & Design System (Shadcn Zinc Theme) --- */
@@ -70,38 +72,105 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 2rem;
-            border-bottom: 1px solid var(--border-color);
-            background: #09090b;
-            position: sticky;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #18181b;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
             top: 0;
-            z-index: 10;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 50;
         }
 
-        .cyber-tag {
-            font-family: var(--font-heading);
+        @media (min-width: 768px) {
+            .cyber-header {
+                padding: 1rem 3rem;
+            }
+        }
+
+        .logo-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
             font-weight: 600;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-            text-decoration: none;
+            letter-spacing: 0.1em;
+            color: #fafafa;
             text-transform: uppercase;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .logo-link:hover {
+            color: #d4d4d8;
         }
 
-        .header-status {
-            display: flex;
+        .nav-links {
+            display: none;
+            gap: 2rem;
             align-items: center;
-            gap: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-secondary);
         }
 
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: #22c55e;
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .cpu-load-text {
+            color: #71717a;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 1023px) {
+            .cpu-load-text {
+                display: none;
+            }
+        }
+
+        .cpu-load-val {
+            color: #d4d4d8;
+        }
+
+        .status-time-link {
+            color: #fafafa;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+
+        .nav-item {
+            color: #a1a1aa;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item:hover {
+            color: #fafafa;
+        }
+
+        .menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            color: #fafafa;
+        }
+
+        @media (min-width: 768px) {
+            .menu-btn {
+                display: none;
+            }
         }
 
         /* --- Main Layout Container --- */
@@ -109,7 +178,7 @@
             max-width: 1000px;
             margin: 0 auto;
             width: 100%;
-            padding: 3rem 2rem;
+            padding: 7rem 2rem 3rem 2rem;
             flex: 1;
         }
 
@@ -499,13 +568,18 @@
     <div class="glow-sphere glow-1"></div>
     <div class="glow-sphere glow-2"></div>
 
-    <!-- Header / Cyber Bar -->
+    <!-- Header / Navigation -->
     <header class="cyber-header">
-        <a href="index.html" class="cyber-tag">SQ // TECH_MKT</a>
-        <div class="header-status">
-            <span class="status-dot"></span>
-            <span class="status-text">CASE: FGM_DENTAL</span>
+        <a href="index.html" class="logo-link">SEAN QUADROS</a>
+        <div class="nav-links">
+            <span class="cpu-load-text">LOAD: <span id="cpuLoad" class="cpu-load-val">0.00</span>ms</span>
+            <a id="statusTime" class="status-time-link" href="#">SYSTEM: ACTIVE</a>
+            <a class="nav-item" href="index.html#services">SERVICES</a>
+            <a class="nav-item" href="index.html#portfolio">CASES</a>
         </div>
+        <button class="menu-btn" aria-label="Abrir menu de navegação">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
     </header>
 
     <main class="cyber-container">
@@ -693,5 +767,6 @@
             }
         });
     </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
