@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const auditEmail = document.getElementById('auditEmail');
     
     // Insira a URL da sua Web App do Google Apps Script aqui para salvar os leads na planilha
-    const GOOGLE_SHEETS_WEBAPP_URL = ''; 
+    const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyjO4lpTS5uA-smXUTWzm2NKlHE-FepiSBXGpj3kJcCbXjuCmqlpeM9qegUk1RlDwFD-w/exec'; 
 
     if (auditBtn && auditEmail) {
         auditBtn.addEventListener('click', () => {
