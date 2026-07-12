@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case: Salesforce CRM & RevOps | Sean Quadros</title>
+    <meta name="description" content="Detalhamento do projeto de implementação global do Salesforce CRM e estruturação de Revenue Operations (RevOps).">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2SFSTCGSEB');
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS CDN (For Mockup UI rendering inside the screen) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        zinc: {
+                            50: "#fafafa",
+                            100: "#f4f4f5",
+                            200: "#e4e4e7",
+                            300: "#d4d4d8",
+                            400: "#a1a1aa",
+                            500: "#71717a",
+                            600: "#52525b",
+                            700: "#3f3f46",
+                            800: "#27272a",
+                            900: "#18181b",
+                            950: "#09090b",
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* --- Theme Variables & Design System (Shadcn Zinc Theme) --- */
+        :root {
+            --bg-color: #09090b;
+            --bg-card: #18181b;
+            --bg-card-hover: #27272a;
+            --border-color: #27272a;
+            --border-hover: #3f3f46;
+            
+            /* Clean Accents */
+            --color-primary: #fafafa;
+            --color-secondary: #a1a1aa;
+            --color-tertiary: #71717a;
+            
+            /* Text Colors */
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            
+            /* Fonts */
+            --font-heading: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --transition-speed: 0.2s;
+            --transition-curve: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- Base Resets & Structure --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header Bar --- */
+        .cyber-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #18181b;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 50;
+        }
+
+        @media (min-width: 768px) {
+            .cyber-header {
+                padding: 1rem 3rem;
+            }
+        }
+
+        .logo-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: #fafafa;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .logo-link:hover {
+            color: #d4d4d8;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .cpu-load-text {
+            color: #71717a;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 1023px) {
+            .cpu-load-text {
+                display: none;
+            }
+        }
+
+        .cpu-load-val {
+            color: #d4d4d8;
+        }
+
+        .status-time-link {
+            color: #fafafa;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+
+        .nav-item {
+            color: #a1a1aa;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item:hover {
+            color: #fafafa;
+        }
+
+        .menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            color: #fafafa;
+        }
+
+        @media (min-width: 768px) {
+            .menu-btn {
+                display: none;
+            }
+        }
+
+        /* --- Main Layout Container --- */
+        .cyber-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 7rem 2rem 3rem 2rem;
+            flex: 1;
+        }
+
+        /* Back Button */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            margin-bottom: 2.5rem;
+            transition: color var(--transition-speed);
+            text-transform: uppercase;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Case Header Banner */
+        .case-header {
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            background: #09090b;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .case-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .case-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .case-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 750px;
+            line-height: 1.6;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: #18181b;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: left;
+            transition: border-color var(--transition-speed);
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* --- Showcase & Laptop/Phone Mockups --- */
+        .gallery-section {
+            margin-bottom: 4rem;
+        }
+
+        .gallery-title {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .gallery-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 20px;
+            height: 2px;
+            background-color: var(--text-primary);
+        }
+
+        .mockup-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #18181b;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.2rem 1.8rem;
+            width: 100%;
+        }
+
+        .mockup-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mockup-tab {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: #09090b;
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .mockup-tab:hover, .mockup-tab.active {
+            color: #09090b;
+            border-color: #fafafa;
+            background: #fafafa;
+        }
+
+        /* Laptop Mockup CSS */
+        .laptop {
+            width: 100%;
+            max-width: 780px;
+            perspective: 1000px;
+            margin: 0 auto;
+        }
+
+        .laptop-screen {
+            position: relative;
+            width: 88%;
+            margin: 0 auto;
+            aspect-ratio: 16/10;
+            background: #000;
+            border: 12px solid #27272a;
+            border-bottom: 0;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .screen-viewport {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            background: #09090b;
+        }
+
+        .laptop-base {
+            position: relative;
+            width: 100%;
+            height: 14px;
+            background: #3f3f46;
+            border-radius: 2px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+
+        .laptop-base::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16%;
+            height: 4px;
+            background: #18181b;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Case Section Details */
+        .case-section-block {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .block-title {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .block-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .block-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .block-content ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .block-content li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .block-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+        }
+
+        /* --- Footer --- */
+        .cyber-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #09090b;
+            margin-top: auto;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.2rem 0.5rem;
+            transition: color var(--transition-speed);
+        }
+
+        .social-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .case-section-block {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="cyber-header">
+        <a href="index.html" class="logo-link">SEAN QUADROS</a>
+        <div class="nav-links">
+            <span class="cpu-load-text">LOAD: <span id="cpuLoad" class="cpu-load-val">0.00</span>ms</span>
+            <a id="statusTime" class="status-time-link" href="#">SYSTEM: ACTIVE</a>
+            <a class="nav-item" href="index.html#services">SERVICES</a>
+            <a class="nav-item" href="index.html#portfolio">CASES</a>
+        </div>
+        <button class="menu-btn" aria-label="Abrir menu de navegação">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </header>
+
+    <main class="cyber-container">
+        <!-- Back Navigation -->
+        <a href="index.html" class="back-link">&lt;&lt; VOLTAR_AO_TERMINAL</a>
+
+        <!-- Case Header -->
+        <header class="case-header text-left">
+            <div class="case-meta">PORTFOLIO // CASE_02</div>
+            <h1 class="case-title">Salesforce CRM & RevOps</h1>
+            <p class="case-subtitle">
+                Liderança institucional e gerenciamento de produto na implantação global do Salesforce CRM, quebrando silos departamentais e escalando a eficiência comercial sob a ótica de RevOps.
+            </p>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">DIVISÕES INTEGRADAS</div>
+                <div class="stat-value">5 OPERAÇÕES</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">RECORDES COMERCIAIS</div>
+                <div class="stat-value">2 EM 6 MESES</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">CAPACITAÇÃO DE TIME</div>
+                <div class="stat-value">FORÇA VENDAS SP</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">DIRETRIZ ESTRUTURAL</div>
+                <div class="stat-value">REVOPS-FIRST</div>
+            </div>
+        </section>
+
+        <!-- Interactive Laptop (Tabs) showing CSS-based Dashboards -->
+        <section class="gallery-section">
+            <div class="mockup-wrapper">
+                <div class="mockup-tabs">
+                    <button class="mockup-tab active" data-target="sales-pipeline">PIPELINE DE VENDAS</button>
+                    <button class="mockup-tab" data-target="mql-growth">CRESCIMENTO DE LEADS</button>
+                    <button class="mockup-tab" data-target="division-adoption">ADOÇÃO POR DIVISÃO</button>
+                </div>
+                <div class="laptop">
+                    <div class="laptop-screen">
+                        <div class="screen-viewport p-4 md:p-6 flex flex-col justify-between text-left">
+                            
+                            <!-- Tab 1: Sales Pipeline (CSS Card) -->
+                            <div id="sales-pipeline" class="tab-content w-full h-full flex flex-col justify-between">
+                                <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                                        <span class="font-mono text-xs text-zinc-400 tracking-wider">SALESFORCE REVOPS DASHBOARD</span>
+                                    </div>
+                                    <span class="font-mono text-[10px] text-green-400 border border-green-500/30 bg-green-950/20 px-2 py-0.5 rounded">REALTIME</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-3 gap-3 my-4">
+                                    <div class="border border-zinc-800 bg-zinc-900/60 p-3 rounded">
+                                        <span class="block font-mono text-[9px] text-zinc-500 uppercase">Faturamento Geral</span>
+                                        <span class="text-sm md:text-lg font-bold text-zinc-100 uppercase tracking-tight">Recorde Histórico</span>
+                                    </div>
+                                    <div class="border border-zinc-800 bg-zinc-900/60 p-3 rounded">
+                                        <span class="block font-mono text-[9px] text-zinc-500 uppercase">MQL p/ SQL Conv.</span>
+                                        <span class="text-sm md:text-lg font-bold text-purple-400">+24.8%</span>
+                                    </div>
+                                    <div class="border border-zinc-800 bg-zinc-900/60 p-3 rounded">
+                                        <span class="block font-mono text-[9px] text-zinc-500 uppercase">Processos Automatizados</span>
+                                        <span class="text-sm md:text-lg font-bold text-zinc-100">14 Ativos</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-zinc-400 mb-1">
+                                            <span>Taxa de Adoção Comercial Geral</span>
+                                            <span class="text-zinc-200 font-bold">92.4%</span>
+                                        </div>
+                                        <div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full" style="width: 92.4%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 2: MQL Growth (CSS Card) -->
+                            <div id="mql-growth" class="tab-content w-full h-full flex flex-col justify-between hidden">
+                                <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                        <span class="font-mono text-xs text-zinc-400 tracking-wider">MQL GENERATION METRICS</span>
+                                    </div>
+                                    <span class="font-mono text-[10px] text-blue-400">ACTIVE CAMPAIGNS</span>
+                                </div>
+
+                                <div class="space-y-4 my-auto">
+                                    <div class="flex justify-between items-center border-b border-zinc-900 py-1">
+                                        <span class="text-xs text-zinc-400 font-mono">Nutrição de Leads (RD Station -> Salesforce)</span>
+                                        <span class="text-xs font-bold text-green-400">100% Sincronizado</span>
+                                    </div>
+                                    <div class="flex justify-between items-center border-b border-zinc-900 py-1">
+                                        <span class="text-xs text-zinc-400 font-mono">Atribuição de Receita por Campanha</span>
+                                        <span class="text-xs font-bold text-zinc-100">Mapeamento GTM Concluído</span>
+                                    </div>
+                                    <div class="flex justify-between items-center border-b border-zinc-900 py-1">
+                                        <span class="text-xs text-zinc-400 font-mono">Velocidade de Passagem (MQL para Executivo)</span>
+                                        <span class="text-xs font-bold text-purple-400">Tempo de Resposta Reduzido</span>
+                                    </div>
+                                </div>
+
+                                <div class="text-[10px] text-zinc-500 font-mono text-center">
+                                    INTEGRAÇÃO DE BANCO DE DADOS DE 5 DIVISÕES
+                                </div>
+                            </div>
+
+                            <!-- Tab 3: Division Adoption (CSS Card) -->
+                            <div id="division-adoption" class="tab-content w-full h-full flex flex-col justify-between hidden">
+                                <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                                        <span class="font-mono text-xs text-zinc-400 tracking-wider">COMMERCIAL ADOPTION BY DIVISION</span>
+                                    </div>
+                                    <span class="font-mono text-[10px] text-zinc-400">TRAINED IN SP</span>
+                                </div>
+
+                                <div class="space-y-3 my-4">
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-zinc-400 mb-0.5">
+                                            <span>Divisão 1: Implantes Dentários</span>
+                                            <span class="text-zinc-200 font-bold">95%</span>
+                                        </div>
+                                        <div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-green-500 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-zinc-400 mb-0.5">
+                                            <span>Divisão 2: Estética</span>
+                                            <span class="text-zinc-200 font-bold">91%</span>
+                                        </div>
+                                        <div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-green-500 rounded-full" style="width: 91%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-zinc-400 mb-0.5">
+                                            <span>Divisões 3, 4 e 5: Corporativo & Relacionamento</span>
+                                            <span class="text-zinc-200 font-bold">91.2%</span>
+                                        </div>
+                                        <div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-green-500 rounded-full" style="width: 91.2%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-[10px] text-zinc-400 font-mono">
+                                    *Treinamento presencial intensivo realizado com a equipe de vendas.
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="laptop-base"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Details Blocks -->
+        <section class="case-details-section">
+            
+            <div class="case-section-block">
+                <div class="block-title">O DESAFIO</div>
+                <div class="block-content text-left">
+                    <p>
+                        A FGM Dental Group contava com processos de vendas e marketing fragmentados entre suas divisões de negócios, o que dificultava o rastreamento preciso do pipeline comercial e a atribuição de retorno de investimento (ROI). Implementações anteriores de CRM haviam fracassado devido à falta de alinhamento entre processos corporativos, usabilidade das ferramentas e adesão do time.
+                    </p>
+                    <p>
+                        O grande desafio era alinhar as divisões de Marketing, Vendas, Educação Clínica e Atendimento em um único repositório tecnológico robusto, mitigando silos departamentais e construindo processos simplificados de Revenue Operations (RevOps).
+                    </p>
+                </div>
+            </div>
+
+            <div class="case-section-block">
+                <div class="block-title">A IMPLEMENTAÇÃO CRM-FIRST</div>
+                <div class="block-content text-left">
+                    <p>
+                        Selecionado como Product Owner (PO) institucional e Key-User representante da área de Marketing Geral, coordenei a modelagem de processos e alinhamento de requisitos junto à consultoria parceira de tecnologia para o lançamento do Salesforce CRM.
+                    </p>
+                    <p>
+                        O desenvolvimento focou nos seguintes pilares estratégicos:
+                    </p>
+                    <ul>
+                        <li><strong>Unificação de Dados:</strong> Migração de bases isoladas para uma única plataforma contendo a visão em 360° do cliente.</li>
+                        <li><strong>Automação de Lead-to-Cash:</strong> Integração nativa de réguas de nutrição do Inbound Marketing com o fluxo de captação comercial de vendas.</li>
+                        <li><strong>Maturidade de Métricas:</strong> Construção de relatórios automatizados de ROI e conversão de MQL (Lead Qualificado por Marketing) para SQL (Lead Qualificado por Vendas).</li>
+                        <li><strong>Treinamentos de Adoção:</strong> Condução de workshops e treinamentos práticos presenciais de capacitação para toda a força de vendas do corporativo em São Paulo, elevando o índice de adoção do sistema.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="case-section-block">
+                <div class="block-title">O FRAMEWORK DE REVOPS E IMPACTO</div>
+                <div class="block-content text-left">
+                    <p>
+                        Com o sucesso da adoção tecnológica, liderei a transição para a estruturação da recém-criada área de Revenue Operations (RevOps). Essa estrutura atua na interseção entre Marketing, Vendas, Suporte e TI, garantindo que toda a jornada de receita seja linear, automatizada e monitorada sob os mesmos indicadores de performance (KPIs).
+                    </p>
+                    <p>
+                        A sinergia imediata entre as equipes e a clareza sobre o pipeline gerou resultados históricos para a empresa:
+                    </p>
+                    <ul>
+                        <li><strong>Recordes de Faturamento:</strong> Quebra consecutiva de dois recordes históricos de receita global da holding em menos de seis meses de operação em ambiente produtivo.</li>
+                        <li><strong>Eficiência em Vendas:</strong> Adoção comercial robusta, reduzindo atritos em processos comerciais do dia a dia.</li>
+                        <li><strong>Decisão Baseada em Dados:</strong> Visualização ponta a ponta do ciclo de vida dos leads, otimizando o investimento de marketing com base nos canais de maior conversão comercial.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="footer-left">
+            <span>© 2026 Sean Quadros. Transmissão de Caso Concluída.</span>
+        </div>
+        <div class="footer-right">
+            <a href="https://www.linkedin.com/in/seanrizard/" target="_blank" class="social-link" rel="noopener noreferrer">LINKEDIN</a>
+            <a href="https://www.instagram.com/seanrizard" target="_blank" class="social-link" rel="noopener noreferrer">INSTAGRAM</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Interactive response to mouse coordinates for dashboard ambient load simulation
+            const cpuLoadVal = document.getElementById('cpuLoad');
+            if (cpuLoadVal) {
+                const loadTime = (Math.random() * (0.85 - 0.22) + 0.22).toFixed(2);
+                cpuLoadVal.textContent = loadTime;
+            }
+
+            // Interactive tabs in Mockups
+            const tabs = document.querySelectorAll('.mockup-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.getAttribute('data-target');
+                    const wrapper = tab.closest('.mockup-wrapper');
+                    
+                    // Toggle active tab
+                    wrapper.querySelectorAll('.mockup-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Toggle active dashboard content
+                    wrapper.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.add('hidden');
+                        if (content.id === targetId) {
+                            content.classList.remove('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="app.js" defer></script>
+</body>
+</html>
