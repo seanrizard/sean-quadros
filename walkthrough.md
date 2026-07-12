@@ -38,3 +38,10 @@ Here is a summary of the implementation:
 - Linked `app.js` to the case details page to automatically drive the load times and clock simulation in the header.
 - Added missing Google Font imports (`Inter`, `JetBrains Mono`, `Material Symbols Outlined`) to ensure consistent typography.
 - Updated main layout top padding in `case-fgm.html` to align correctly under the fixed header.
+
+### 3. FGM Case Study Homepage Grid Alignment Fix
+- Fixed a bug where subsequent cases (Salesforce, Costa Faria, Palacio) were misaligned and expanded outside the container grid. This was caused by duplicate closing `</div>` tags at the end of the FGM block which closed the main `max-w-5xl` container early. Removing the extra closing tags restored correct grid alignment for all items on [index.html](file:///home/bazzite/Área de trabalho/Site Sean/index.html).
+
+### 4. High-Resolution Device Mockup Images
+- Replaced the blurry, low-resolution inline base64 mockup images inside [case-fgm.html](file:///home/bazzite/Área de trabalho/Site Sean/case-fgm.html) with original high-resolution screenshot assets from the `FGM Dental Group` folder.
+- The scrolling smartphone viewport now uses the high-res screenshot `Voxelprint - resina para impressão 3d.png`, and the laptop tabs utilize high-res PNG files (`Site v2.png`, `Site v2 produtos.png`, `Site v2 linhas de produto.png`), dramatically improving the visual quality of the case page.
