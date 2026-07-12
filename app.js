@@ -254,9 +254,13 @@ document.addEventListener('DOMContentLoaded', () => {
         animate();
     })();
 
-    // 4. Audit CTA WhatsApp Redirection
+    // 4. Audit CTA WhatsApp Redirection & Google Sheets Integration
     const auditBtn = document.getElementById('auditBtn');
     const auditEmail = document.getElementById('auditEmail');
+    
+    // Insira a URL da sua Web App do Google Apps Script aqui para salvar os leads na planilha
+    const GOOGLE_SHEETS_WEBAPP_URL = ''; 
+
     if (auditBtn && auditEmail) {
         auditBtn.addEventListener('click', () => {
             const email = auditEmail.value.trim();
@@ -264,6 +268,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert('Por favor, insira seu e-mail comercial para iniciarmos a auditoria técnica.');
                 return;
             }
+            
+            // Envia para o Google Sheets em background se a URL estiver configurada
+            if (GOOGLE_SHEETS_WEBAPP_URL) {
+                fetch(`${GOOGLE_SHEETS_WEBAPP_URL}?email=${encodeURIComponent(email)}`, {
+                    mode: 'no-cors'
+                }).catch(err => console.error('Erro ao registrar lead:', err));
+            }
+
             const message = `Olá Sean, gostaria de iniciar uma auditoria técnica. Meu e-mail comercial é: ${email}`;
             const url = `https://wa.me/5547996217735?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
