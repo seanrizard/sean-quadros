@@ -16,10 +16,10 @@
 ### Gestão Multidisciplinar: Implantes, E-commerce e Marketing (2023 - 2024)
 * **Liderança Interina e Lançamentos de Alto Impacto:** Assumi a gestão operacional unificada do e-commerce e marketing da divisão de implantes, liderando uma equipe de design e desenvolvimento. Durante o período, pilotei a estratégia de marketing digital para o lançamento de duas linhas de produtos de grande porte, com destaque para um pilar tecnológico focado em Impressão 3D Odontológica que se tornou referência nacional no mercado.
 
-### Líder de Implementação CRM Salesforce & RevOps (Atualmente)
-* **Transformação Digital e CRM First:** Selecionado como Key-User e Product Owner institucional representando o Marketing Geral no projeto global de implementação do CRM Salesforce. O projeto reverteu históricos de implementações fracassadas anteriores ao alinhar tecnologia, processos e pessoas de 5 divisões de marketing e vendas. A adoção foi coroada com treinamentos práticos de capacitação do time comercial em São Paulo.
+### Especialista de Implementação CRM Salesforce & RevOps (Atualmente)
+* **Transformação Digital e CRM First:** Selecionado como Key-User e especialista representando o Marketing Geral no projeto global de implementação do CRM Salesforce. O projeto reverteu históricos de implementações fracassadas anteriores ao alinhar tecnologia, processos e pessoas de 5 divisões de marketing e vendas. A adoção foi coroada com treinamentos práticos de capacitação do time comercial em São Paulo.
 * **Recordes de Faturamento:** A maturidade dos dados e a sinergia inédita entre marketing, atendimento e força de vendas impulsionada pelo CRM resultou em dois recordes históricos de faturamento da empresa em menos de seis meses de operação.
-* **Estruturação de RevOps:** Promoção para a nova área de Revenue Operations (RevOps), focada na otimização da jornada de receita através da unificação de dados, automação de processos interdepartamentais entre marketing/vendas/TI e monitoramento de KPIs unificados de crescimento comercial.
+* **Estruturação de RevOps:** Atuação como especialista na transição e estruturação da nova área de Revenue Operations (RevOps), auxiliando na otimização da jornada de receita através da unificação de dados, automação de processos interdepartamentais entre marketing/vendas/TI e monitoramento de KPIs unificados sob as diretrizes da gerência e direção.
 
 ---
 
