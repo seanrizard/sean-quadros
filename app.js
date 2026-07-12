@@ -253,4 +253,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         animate();
     })();
+
+    // 4. Audit CTA WhatsApp Redirection
+    const auditBtn = document.getElementById('auditBtn');
+    const auditEmail = document.getElementById('auditEmail');
+    if (auditBtn && auditEmail) {
+        auditBtn.addEventListener('click', () => {
+            const email = auditEmail.value.trim();
+            if (!email) {
+                alert('Por favor, insira seu e-mail comercial para iniciarmos a auditoria técnica.');
+                return;
+            }
+            const message = `Olá Sean, gostaria de iniciar uma auditoria técnica. Meu e-mail comercial é: ${email}`;
+            const url = `https://wa.me/5547996217735?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        });
+    }
 });
