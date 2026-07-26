@@ -72,10 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Data nodes for RevOps & Marketing Performance
         const nodes = [
-            { label: 'RevOps Engine', val: '+180% Adoption', angle: 0, dist: 130, color: '#00D2FF' },
+            { label: 'RevOps Engine', val: '+180% Adoption', angle: 0, dist: 130, color: '#CBD5E1' },
             { label: 'Core Vitals', val: '98/100 PSI', angle: (Math.PI * 2) / 5 * 1, dist: 155, color: '#00FF9D' },
-            { label: 'B2B Pipeline', val: '2x Records', angle: (Math.PI * 2) / 5 * 2, dist: 140, color: '#3B82F6' },
-            { label: 'Meta Performance', val: '100% Sold Out', angle: (Math.PI * 2) / 5 * 3, dist: 165, color: '#00D2FF' },
+            { label: 'B2B Pipeline', val: '2x Records', angle: (Math.PI * 2) / 5 * 2, dist: 140, color: '#94A3B8' },
+            { label: 'Meta Performance', val: '100% Sold Out', angle: (Math.PI * 2) / 5 * 3, dist: 165, color: '#E4E7EB' },
             { label: 'Data Architecture', val: 'Dynamic Stack', angle: (Math.PI * 2) / 5 * 4, dist: 135, color: '#10B981' }
         ];
 
@@ -123,15 +123,15 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath();
             ctx.arc(0, 0, outerR * 0.75, 0, Math.PI * 2);
             ctx.setLineDash([4, 12]);
-            ctx.strokeStyle = 'rgba(0, 210, 255, 0.15)';
+            ctx.strokeStyle = 'rgba(203, 213, 225, 0.18)';
             ctx.lineWidth = 1.5;
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Inner cyan core ring
+            // Inner silver core ring
             ctx.beginPath();
             ctx.arc(0, 0, outerR * 0.35, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(0, 210, 255, 0.25)';
+            ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
             ctx.lineWidth = 1;
             ctx.stroke();
 
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
                 ctx.lineTo(x2, y2);
-                ctx.strokeStyle = 'rgba(0, 210, 255, 0.3)';
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.32)';
                 ctx.lineWidth = 1;
                 ctx.stroke();
             }
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ctx.beginPath();
                 ctx.moveTo(n1.x, n1.y);
                 ctx.quadraticCurveTo(0, 0, n2.x, n2.y);
-                ctx.strokeStyle = 'rgba(0, 210, 255, 0.18)';
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.2)';
                 ctx.lineWidth = 1.2;
                 ctx.stroke();
             }
@@ -208,9 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 5. Central Core (Quantum Energy Sphere)
             const coreGlow = ctx.createRadialGradient(0, 0, 0, 0, 0, 45);
-            coreGlow.addColorStop(0, 'rgba(0, 210, 255, 0.8)');
-            coreGlow.addColorStop(0.5, 'rgba(0, 210, 255, 0.2)');
-            coreGlow.addColorStop(1, 'rgba(0, 210, 255, 0)');
+            coreGlow.addColorStop(0, 'rgba(228, 231, 235, 0.8)');
+            coreGlow.addColorStop(0.5, 'rgba(203, 213, 225, 0.2)');
+            coreGlow.addColorStop(1, 'rgba(203, 213, 225, 0)');
 
             ctx.beginPath();
             ctx.arc(0, 0, 45, 0, Math.PI * 2);
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath();
             ctx.arc(0, 0, 8, 0, Math.PI * 2);
             ctx.fillStyle = '#FFFFFF';
-            ctx.shadowColor = '#00D2FF';
+            ctx.shadowColor = '#E4E7EB';
             ctx.shadowBlur = 15;
             ctx.fill();
             ctx.shadowBlur = 0;
