@@ -1,4 +1,6 @@
 .gemini/
+.agents/
+.hallmark/
 scratch/
 .antigravity/
 cache/

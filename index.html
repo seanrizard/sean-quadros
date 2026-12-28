@@ -1,554 +1,306 @@
 <!DOCTYPE html>
-<html class="dark" lang="pt-BR">
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Sean Quadros | RevOps, B2B Growth &amp; Engenharia de Marketing</title>
-    <meta name="description" content="Portfólio profissional de Sean Quadros. Especialista em Revenue Operations (RevOps), Engenharia de Marketing B2B, Arquitetura Web de Alta Performance e CRM Salesforce."/>
-    
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-2SFSTCGSEB');
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Sean Quadros | RevOps, B2B Growth e Engenharia de Marketing</title>
+  <meta name="description" content="Portfólio profissional de Sean Quadros. Especialista em Revenue Operations (RevOps), Engenharia de Marketing B2B, Arquitetura Web de Alta Performance e CRM Salesforce.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Quadros">
+  <meta property="og:title" content="Sean Quadros | RevOps, B2B Growth e Engenharia de Marketing">
+  <meta property="og:description" content="Especialista em Revenue Operations (RevOps), Engenharia de Marketing B2B, Arquitetura Web de Alta Performance e CRM Salesforce.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sean Quadros | RevOps, B2B Growth e Engenharia de Marketing">
+  <meta name="twitter:description" content="Especialista em Revenue Operations (RevOps), Engenharia de Marketing B2B, Arquitetura Web de Alta Performance e CRM Salesforce.">
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    
-    <!-- Custom CSS Stylesheet (Apple New Glassmorphism & Liquid Dark) -->
-    <link rel="stylesheet" href="styles.css"/>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: {
-                            950: "#07080B",
-                            900: "#0D0F14",
-                            800: "#14161D",
-                        },
-                        cyber: {
-                            silver: "#E4E7EB",
-                            graphite: "#64748B",
-                            emerald: "#10B981",
-                            neon: "#00FF9D"
-                        }
-                    },
-                    fontFamily: {
-                        sans: ["Inter", "sans-serif"],
-                        display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
-                        mono: ["JetBrains Mono", "monospace"],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-    </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="home.css">
 </head>
-<body class="antialiased selection:bg-zinc-400 selection:text-black overflow-x-hidden">
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
 
-    <!-- Header / Navigation (Apple Floating Liquid Dock) -->
-    <header class="fixed top-4 left-0 right-0 z-50 px-6 md:px-12">
-        <nav class="apple-glass-nav rounded-2xl px-6 py-3.5 flex justify-between items-center max-w-6xl mx-auto">
-            <div class="flex items-center gap-3">
-                <div class="w-2.5 h-2.5 rounded-full bg-zinc-300 animate-pulse"></div>
-                <span class="font-display font-extrabold text-sm tracking-widest text-white uppercase">
-                    SEAN QUADROS
-                </span>
-            </div>
-            <div class="hidden md:flex gap-8 items-center">
-                <span class="text-slate-400 font-mono text-xs tracking-wider hidden lg:inline">
-                    LATENCY: <span id="cpuLoad" class="text-zinc-300 font-bold">0.85</span>ms
-                </span>
-                <a id="statusTime" class="text-white font-medium font-mono text-xs tracking-wider apple-glass-pill px-3 py-1 rounded-full" href="#">
-                    SYSTEM: ACTIVE
-                </a>
-                <a class="text-slate-300 hover:text-zinc-300 transition-colors font-mono text-xs tracking-wider" href="#services">
-                    SERVIÇOS
-                </a>
-                <a class="text-slate-300 hover:text-zinc-300 transition-colors font-mono text-xs tracking-wider" href="#portfolio">
-                    CASES
-                </a>
-            </div>
-            <a href="#contact" class="apple-glass-btn-secondary px-4 py-2 rounded-xl text-xs font-mono tracking-wider uppercase hidden sm:inline-block">
-                CONTATO
-            </a>
-            <button class="md:hidden focus:outline-none focus:ring-2 focus:ring-zinc-400 rounded p-1" aria-label="Abrir menu de navegação">
-                <span class="material-symbols-outlined text-white block">menu</span>
-            </button>
-        </nav>
-    </header>
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="#main-content" class="nav-brand">Sean Quadros</a>
 
-    <main class="pt-32">
-        <!-- Hero Section -->
-        <section class="min-h-[80vh] flex flex-col justify-center px-6 md:px-12 relative overflow-hidden">
-            <!-- Background Ambient Glows -->
-            <div class="absolute -top-24 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-[120px] pointer-events-none"></div>
-            <div class="absolute top-1/4 right-0 w-[36rem] h-[36rem] bg-slate-400/10 rounded-full blur-[140px] pointer-events-none"></div>
-            <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+      <div class="nav-links">
+        <a class="nav-link" href="#services">Serviços</a>
+        <a class="nav-link" href="#portfolio">Cases</a>
+      </div>
 
-            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 mb-6 apple-glass-pill px-3.5 py-1.5 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="font-mono text-xs text-slate-300 uppercase tracking-widest">
-                            REVOPS &amp; B2B GROWTH ENGINEERING
-                        </span>
-                    </div>
-                    
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white uppercase tracking-tight mb-4 leading-[1.05]">
-                        SEAN <span class="text-gradient-cyan">QUADROS</span>
-                    </h1>
-                    
-                    <p class="font-mono text-base md:text-xl text-slate-300 tracking-wider mb-8 max-w-xl">
-                        Revenue Operations (RevOps), Engenharia de Marketing B2B &amp; Arquitetura Digital
-                    </p>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
 
-                    <p class="text-slate-400 text-sm md:text-base leading-relaxed mb-10 max-w-lg">
-                        Alinhamento estratégico entre Tecnologia, Marketing e Vendas. Otimização de pipeline comercial, inteligência analítica e ecossistemas web de alta performance orientados a receita.
-                    </p>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#portfolio" class="apple-glass-btn-primary px-8 py-4 rounded-xl text-center text-xs uppercase tracking-wider font-bold">
-                            Explorar Cases de Sucesso
-                        </a>
-                        <a href="#services" class="apple-glass-btn-secondary px-8 py-4 rounded-xl text-center text-xs uppercase tracking-wider font-bold">
-                            Serviços &amp; Soluções
-                        </a>
-                    </div>
-                </div>
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="#services">Serviços</a></li>
+        <li><a href="#portfolio">Cases</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
-                <!-- Animated Vector (Nexus Growth Engine) -->
-                <div class="lg:col-span-5 relative w-full h-[380px] md:h-[540px] flex items-center justify-center">
-                    <canvas id="nexusCanvas" class="hero-vector-fade w-full h-full max-w-full max-h-full relative z-10"></canvas>
-                    <div class="absolute bottom-2 right-2 font-mono text-[9px] text-slate-500 tracking-widest uppercase">
-                        NEXUS VECTOR ENGINE
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Services Section -->
-        <section class="py-24 px-6 md:px-12 relative" id="services">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex items-center gap-3 mb-16">
-                    <span class="font-mono text-sm text-zinc-300">01 /</span>
-                    <h2 class="text-2xl font-display font-extrabold tracking-widest text-white uppercase">
-                        ARQUITETURA DE SERVIÇOS
-                    </h2>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Service 1 -->
-                    <div class="apple-glass-card p-8 group">
-                        <div class="flex justify-between items-start mb-6">
-                            <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">01</span>
-                            <span class="material-symbols-outlined text-slate-400 group-hover:text-zinc-300 transition-colors">terminal</span>
-                        </div>
-                        <h3 class="text-xl font-display font-bold text-white uppercase mb-3 group-hover:text-zinc-300 transition-colors">
-                            Engenharia Web &amp; UX de Alta Performance
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Desenvolvimento de ecossistemas digitais corporativos de baixa latência, arquitetura de dados dinâmica (JetEngine/WordPress) e otimização cirúrgica de Core Web Vitals e SEO para liderança orgânica.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">CORE WEB VITALS</span>
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">ARQUITETURA DE DADOS</span>
-                        </div>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="apple-glass-card p-8 group">
-                        <div class="flex justify-between items-start mb-6">
-                            <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">02</span>
-                            <span class="material-symbols-outlined text-slate-400 group-hover:text-emerald-400 transition-colors">hub</span>
-                        </div>
-                        <h3 class="text-xl font-display font-bold text-white uppercase mb-3 group-hover:text-emerald-400 transition-colors">
-                            Salesforce CRM &amp; Revenue Operations (RevOps)
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Liderança estratégica e técnica em implementações CRM globais. Integração de dados de Marketing, Vendas e Atendimento, eliminação de silos operacionais e automação de receita.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">SALESFORCE CRM</span>
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">REVOPS FRAMEWORK</span>
-                        </div>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="apple-glass-card p-8 group">
-                        <div class="flex justify-between items-start mb-6">
-                            <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">03</span>
-                            <span class="material-symbols-outlined text-slate-400 group-hover:text-zinc-300 transition-colors">trending_up</span>
-                        </div>
-                        <h3 class="text-xl font-display font-bold text-white uppercase mb-3 group-hover:text-zinc-300 transition-colors">
-                            B2B Growth &amp; Inbound Demand Generation
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Estruturação de funis automatizados de Inbound Marketing via RD Station, réguas avançadas de nutrição e processos de passagem rápida de MQL para a força de vendas.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">INBOUND B2B</span>
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">MQL PIPELINE</span>
-                        </div>
-                    </div>
-
-                    <!-- Service 4 -->
-                    <div class="apple-glass-card p-8 group">
-                        <div class="flex justify-between items-start mb-6">
-                            <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">04</span>
-                            <span class="material-symbols-outlined text-slate-400 group-hover:text-emerald-400 transition-colors">analytics</span>
-                        </div>
-                        <h3 class="text-xl font-display font-bold text-white uppercase mb-3 group-hover:text-emerald-400 transition-colors">
-                            Full-Funnel Analytics &amp; Mídia de Performance
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Arquitetura de rastreamento avançado (GTM/GA4) com atribuição de ROI, gestão de tráfego pago (Meta Ads) e campanhas orientadas à conversão e lotação máxima.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">GTM / GA4 ATTRIBUTION</span>
-                            <span class="apple-glass-pill px-3 py-1 rounded text-xs font-mono text-slate-300">PERFORMANCE ADS</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Case Section -->
-        <section class="py-24 px-6 md:px-12 relative" id="portfolio">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
-                    <div class="flex items-center gap-3">
-                        <span class="font-mono text-sm text-zinc-300">02 /</span>
-                        <h2 class="text-2xl font-display font-extrabold tracking-widest text-white uppercase">
-                            CASES DE IMPACTO
-                        </h2>
-                    </div>
-                    <div class="font-mono text-xs text-slate-400 apple-glass-pill px-3 py-1 rounded-full uppercase">
-                        SELEÇÃO: 04 PROJETOS ESTRATÉGICOS
-                    </div>
-                </div>
-
-                <!-- Case 1: FGM Dental Group -->
-                <div class="apple-glass-card overflow-hidden group mb-12">
-                    <div class="flex flex-col lg:flex-row">
-                        <!-- Content -->
-                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                            <div>
-                                <div class="flex items-center gap-3 mb-6">
-                                    <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">ECOSSISTEMA WEB &amp; INBOUND B2B</span>
-                                    <span class="inline-block w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></span>
-                                </div>
-                                <h3 class="text-2xl md:text-4xl font-display font-extrabold text-white uppercase tracking-tight mb-4">
-                                    FGM Dental Group
-                                </h3>
-                                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8">
-                                    Reestruturação e gestão do novo ecossistema web corporativo global. Foco em performance técnica de nível empresarial (98/100 PSI), arquitetura de dados dinâmica, Inbound via RD Station, e-commerce B2B para implantes dentários e tracking avançado via GTM.
-                                </p>
-                                <div class="grid grid-cols-3 gap-4 mb-8">
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Stack</p>
-                                        <p class="text-sm font-bold text-white">WP + JetEngine</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Demanda</p>
-                                        <p class="text-sm font-bold text-zinc-300">RD Station MQLs</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Performance</p>
-                                        <p class="text-sm font-bold text-emerald-400">98/100 PSI</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="case-fgm.html" class="apple-glass-btn-primary px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center justify-between w-full sm:w-fit">
-                                ABRIR CASO COMPLETO
-                                <span class="material-symbols-outlined ml-4 text-black">arrow_forward</span>
-                            </a>
-                        </div>
-                        <!-- Visual/Image Mockup -->
-                        <div class="w-full lg:w-2/5 min-h-[350px] bg-obsidian-900 flex items-center justify-center p-6 relative overflow-hidden bg-grid-cyber">
-                            <div class="absolute left-6 bottom-8 w-44 md:w-52 aspect-[4/3] rounded-xl border border-white/10 bg-obsidian-950 overflow-hidden opacity-40 shadow-xl transition-all duration-500 group-hover:translate-x-[-8px]">
-                                <img src="FGM Dental Group/Site v1.webp" alt="FGM Site V1 Legado" class="w-full h-full object-cover filter grayscale">
-                                <div class="absolute top-2 left-2 apple-glass-pill text-[8px] font-mono text-slate-400 px-2 py-0.5 rounded">
-                                    V1: LEGADO
-                                </div>
-                            </div>
-                            
-                            <div class="absolute right-6 top-8 w-56 md:w-64 aspect-[4/3] rounded-xl border border-zinc-400/40 bg-obsidian-950 overflow-hidden shadow-2xl z-10 transition-all duration-500 group-hover:translate-y-[-4px] group-hover:border-zinc-300">
-                                <img src="FGM Dental Group/Site v2.png" alt="FGM Site V2 Otimizado" class="w-full h-full object-cover">
-                                <div class="absolute top-2 right-2 apple-glass-pill text-[8px] font-mono text-emerald-400 px-2 py-0.5 rounded flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-                                    V2: 98/100 PSI
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Case 2: Salesforce CRM & RevOps -->
-                <div class="apple-glass-card overflow-hidden group mb-12">
-                    <div class="flex flex-col lg:flex-row-reverse">
-                        <!-- Content -->
-                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-white/10">
-                            <div>
-                                <div class="flex items-center gap-3 mb-6">
-                                    <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">TRANSFORMAÇÃO DIGITAL &amp; REVOPS</span>
-                                    <span class="inline-block w-2.5 h-2.5 bg-zinc-300 rounded-full animate-pulse"></span>
-                                </div>
-                                <h3 class="text-2xl md:text-4xl font-display font-extrabold text-white uppercase tracking-tight mb-4">
-                                    Salesforce CRM &amp; RevOps
-                                </h3>
-                                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8">
-                                    Key-User e especialista na implementação global do Salesforce CRM, unificando 5 divisões de negócios e treinando a força comercial. Atuação na estruturação da área de RevOps, resultando em 2 recordes históricos de faturamento em menos de 6 meses.
-                                </p>
-                                <div class="grid grid-cols-3 gap-4 mb-8">
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Adoção</p>
-                                        <p class="text-sm font-bold text-white">5 Divisões</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Resultado</p>
-                                        <p class="text-sm font-bold text-emerald-400">2x Recordes</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Framework</p>
-                                        <p class="text-sm font-bold text-zinc-300">RevOps First</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="case-salesforce.html" class="apple-glass-btn-primary px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center justify-between w-full sm:w-fit">
-                                ABRIR CASO COMPLETO
-                                <span class="material-symbols-outlined ml-4 text-black">arrow_forward</span>
-                            </a>
-                        </div>
-                        <!-- Visual/Dashboard Mockup -->
-                        <div class="w-full lg:w-2/5 min-h-[300px] bg-obsidian-900 flex flex-col items-center justify-center p-8 relative overflow-hidden bg-grid-cyber">
-                            <div class="apple-glass-card p-6 w-full max-w-sm relative z-10">
-                                <div class="flex justify-between items-center mb-6">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span>
-                                        <span class="font-mono text-[10px] text-slate-300 tracking-wider uppercase">SALESFORCE PIPELINE</span>
-                                    </div>
-                                    <span class="font-mono text-[10px] text-emerald-400 font-bold">ACTIVE REVOPS</span>
-                                </div>
-                                <div class="space-y-4">
-                                    <div>
-                                        <div class="flex justify-between text-xs text-slate-300 mb-1">
-                                            <span>MQL Conversion Rate</span>
-                                            <span class="text-emerald-400 font-bold">+24.8%</span>
-                                        </div>
-                                        <div class="h-2 w-full bg-black/60 rounded-full overflow-hidden p-0.5 border border-white/10">
-                                            <div class="h-full bg-gradient-to-r from-zinc-300 to-emerald-400 rounded-full" style="width: 84%"></div>
-                                        </div>
-                                    </div>
-                                    <div class="grid grid-cols-2 gap-2 pt-2">
-                                        <div class="apple-glass-pill p-3 rounded-lg">
-                                            <span class="block font-mono text-[9px] text-slate-400 uppercase">Recordes Faturamento</span>
-                                            <span class="text-sm font-bold text-white">2x &lt; 6 meses</span>
-                                        </div>
-                                        <div class="apple-glass-pill p-3 rounded-lg">
-                                            <span class="block font-mono text-[9px] text-slate-400 uppercase">Processos Auto</span>
-                                            <span class="text-sm font-bold text-zinc-300">14 Ativos</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Case 3: Costa Faria / Pão de Queijo Mineirinho -->
-                <div class="apple-glass-card overflow-hidden group mb-12">
-                    <div class="flex flex-col lg:flex-row">
-                        <!-- Content -->
-                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                            <div>
-                                <div class="flex items-center gap-3 mb-6">
-                                    <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">BRANDING INSTITUCIONAL &amp; SITE B2B</span>
-                                    <span class="inline-block w-2.5 h-2.5 bg-emerald-400 rounded-full"></span>
-                                </div>
-                                <h3 class="text-2xl md:text-4xl font-display font-extrabold text-white uppercase tracking-tight mb-4">
-                                    Costa Faria &amp; Mineirinho
-                                </h3>
-                                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8">
-                                    Estruturação do departamento de marketing digital na holding. Desenvolvimento end-to-end do Manual do Colaborador no Adobe InDesign e co-gestão no lançamento do novo Site Institucional B2B do Pão de Queijo Mineirinho.
-                                </p>
-                                <div class="grid grid-cols-3 gap-4 mb-8">
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Design</p>
-                                        <p class="text-sm font-bold text-white">Adobe InDesign</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Portal</p>
-                                        <p class="text-sm font-bold text-zinc-300">Site B2B</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Compliance</p>
-                                        <p class="text-sm font-bold text-emerald-400">100% Diretoria</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="case-mineirinho.html" class="apple-glass-btn-primary px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center justify-between w-full sm:w-fit">
-                                ABRIR CASO COMPLETO
-                                <span class="material-symbols-outlined ml-4 text-black">arrow_forward</span>
-                            </a>
-                        </div>
-                        <!-- Visual Mockup -->
-                        <div class="w-full lg:w-2/5 min-h-[350px] bg-obsidian-900 flex items-center justify-center p-6 relative overflow-hidden bg-grid-cyber">
-                            <div class="absolute right-6 top-6 w-56 md:w-64 aspect-[4/3] rounded-xl border border-white/10 bg-obsidian-950 overflow-hidden shadow-2xl z-10 transition-all duration-500 group-hover:scale-102">
-                                <div class="bg-obsidian-800 border-b border-white/10 px-3 py-1.5 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-                                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-                                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-                                    <span class="text-[8px] font-mono text-slate-400 ml-2">mineirinho.com.br</span>
-                                </div>
-                                <div class="w-full h-full relative">
-                                    <img src="Pão de Queijo Mineirinho/Site institucional 1.webp" alt="Pão de Queijo Mineirinho Website" class="w-full h-full object-cover object-top">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Case 4: Palácio Snooker Pub -->
-                <div class="apple-glass-card overflow-hidden group">
-                    <div class="flex flex-col lg:flex-row-reverse">
-                        <!-- Content -->
-                        <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-white/10">
-                            <div>
-                                <div class="flex items-center gap-3 mb-6">
-                                    <span class="font-mono text-xs text-zinc-300 apple-glass-pill px-2.5 py-1 rounded">MÍDIA DE PERFORMANCE &amp; EVENTOS</span>
-                                    <span class="inline-block w-2.5 h-2.5 bg-emerald-400 rounded-full"></span>
-                                </div>
-                                <h3 class="text-2xl md:text-4xl font-display font-extrabold text-white uppercase tracking-tight mb-4">
-                                    Palácio Snooker Pub
-                                </h3>
-                                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8">
-                                    Direção de arte completa para flyers e identidade de eventos, acompanhada de estratégia de tráfego pago (Meta Ads) e automação de reservas que garantiu casa cheia (Sold Out) em shows de bandas nacionais renomadas.
-                                </p>
-                                <div class="grid grid-cols-3 gap-4 mb-8">
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Mídia</p>
-                                        <p class="text-sm font-bold text-white">Meta Ads</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Direção</p>
-                                        <p class="text-sm font-bold text-zinc-300">Art &amp; Flyers</p>
-                                    </div>
-                                    <div class="apple-glass-pill p-3 rounded-xl">
-                                        <p class="font-mono text-[10px] text-slate-400 mb-1 uppercase">Conversão</p>
-                                        <p class="text-sm font-bold text-emerald-400">Sold Out</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="case-palacio.html" class="apple-glass-btn-primary px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center justify-between w-full sm:w-fit">
-                                ABRIR CASO COMPLETO
-                                <span class="material-symbols-outlined ml-4 text-black">arrow_forward</span>
-                            </a>
-                        </div>
-                        <!-- Visual Mockup -->
-                        <div class="w-full lg:w-2/5 min-h-[350px] bg-obsidian-900 flex items-center justify-center p-6 relative overflow-hidden bg-grid-cyber">
-                            <div class="w-48 h-72 border border-white/20 bg-obsidian-950 rounded-2xl p-3 flex flex-col justify-between shadow-2xl z-10 transition-all duration-500 group-hover:scale-105">
-                                <div class="h-44 w-full rounded-lg relative overflow-hidden">
-                                    <img src="Palacio Snooker Pub/Flyers out-2019.webp" alt="Palácio Event Flyer" class="w-full h-full object-cover">
-                                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                        <span class="apple-glass-pill text-emerald-400 font-extrabold text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-lg border-emerald-400/50">
-                                            SOLD OUT_
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5 pt-2">
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-[9px] text-slate-400 font-mono">RESERVAS ONLINE</span>
-                                        <span class="text-[9px] text-emerald-400 font-mono font-bold">100% LOTADO</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Technical Audits & Assurance Grid -->
-        <section class="py-16 px-6 md:px-12 border-y border-white/10 bg-obsidian-900/60">
-            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="apple-glass-pill p-6 rounded-2xl flex items-center gap-4">
-                    <span class="material-symbols-outlined text-zinc-300 text-3xl">verified</span>
-                    <div>
-                        <h4 class="font-mono text-xs font-bold text-white uppercase">FIDELIDADE FACTUAL</h4>
-                        <p class="text-xs text-slate-400 mt-1">100% alinhado ao histórico profissional verificado em Cases.md</p>
-                    </div>
-                </div>
-
-                <div class="apple-glass-pill p-6 rounded-2xl flex items-center gap-4">
-                    <span class="material-symbols-outlined text-emerald-400 text-3xl">speed</span>
-                    <div>
-                        <h4 class="font-mono text-xs font-bold text-white uppercase">CORE WEB VITALS</h4>
-                        <p class="text-xs text-slate-400 mt-1">Performance LCP, CLS e INP otimizada acima de 95/100</p>
-                    </div>
-                </div>
-
-                <div class="apple-glass-pill p-6 rounded-2xl flex items-center gap-4">
-                    <span class="material-symbols-outlined text-zinc-300 text-3xl">shield_lock</span>
-                    <div>
-                        <h4 class="font-mono text-xs font-bold text-white uppercase">REVOPS &amp; GOVERNANÇA</h4>
-                        <p class="text-xs text-slate-400 mt-1">Dados unificados e processos comerciais integrados</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="py-24 px-6 md:px-12" id="contact">
-            <div class="max-w-4xl mx-auto apple-glass-card p-8 md:p-16 text-center relative overflow-hidden">
-                <div class="absolute -top-24 -left-24 w-64 h-64 bg-zinc-400/10 rounded-full blur-3xl pointer-events-none"></div>
-                
-                <h2 class="text-3xl md:text-5xl font-display font-extrabold text-white uppercase tracking-tight mb-4">
-                    Inicie uma Avaliação Técnica de RevOps
-                </h2>
-                <p class="text-slate-300 text-sm md:text-base mb-10 max-w-xl mx-auto leading-relaxed">
-                    Identifique gargalos de conversão e otimize a arquitetura de marketing e vendas da sua empresa.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-                    <input id="auditEmail" class="apple-glass-pill px-5 py-3.5 rounded-xl font-sans text-sm text-white placeholder-slate-400 outline-none focus:border-zinc-300 w-full" placeholder="Seu e-mail comercial" type="email"/>
-                    <button id="auditBtn" class="apple-glass-btn-primary px-8 py-3.5 rounded-xl text-xs uppercase tracking-wider font-bold whitespace-nowrap">
-                        Solicitar Auditoria
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-obsidian-950 border-t border-white/10 w-full py-12 px-6 md:px-12">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="font-display font-bold text-sm tracking-widest text-white uppercase">
-                SEAN QUADROS // PORTFOLIO V3.0
-            </div>
-            <div class="flex gap-6">
-                <a class="text-slate-400 hover:text-zinc-300 transition-colors font-mono text-xs uppercase" href="https://www.linkedin.com/in/seanrizard/" target="_blank">LINKEDIN</a>
-                <a class="text-slate-400 hover:text-zinc-300 transition-colors font-mono text-xs uppercase" href="https://www.instagram.com/seanrizard" target="_blank">INSTAGRAM</a>
-            </div>
-            <div class="font-mono text-[10px] text-slate-400 uppercase tracking-wider apple-glass-pill px-3 py-1 rounded-full">
-                LIQUID DARK &amp; APPLE GLASSMORPHISM
-            </div>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1>RevOps, marketing e engenharia para receita B2B.</h1>
+          <p class="lead">Sean Quadros alinha CRM Salesforce, web e dados para eliminar silos comerciais.</p>
+          <div class="hero__actions">
+            <a href="#portfolio" class="btn btn--primary">Explorar cases</a>
+            <a href="#contact" class="btn">Avaliação técnica</a>
+          </div>
         </div>
-    </footer>
 
-    <script src="app.js" defer></script>
+        <div class="ledger" aria-label="Registro operacional de projetos">
+          <div class="ledger__head">
+            <span class="ledger__title">Histórico operacional</span>
+            <span class="measured ledger__span">2017 a atual</span>
+          </div>
+          <table class="ledger__table">
+            <thead>
+              <tr>
+                <th scope="col">Período</th>
+                <th scope="col">Frente</th>
+                <th scope="col">Resultado verificado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="measured ledger__year">Atual</td>
+                <td class="ledger__role">Salesforce CRM e RevOps, FGM</td>
+                <td>5 divisões unificadas, 2 recordes em menos de 6 meses</td>
+              </tr>
+              <tr>
+                <td class="measured ledger__year">2022 a 2024</td>
+                <td class="ledger__role">E-commerce B2B, FGM Implantes</td>
+                <td>Fluxo híbrido com televendas e linha de impressão 3D</td>
+              </tr>
+              <tr>
+                <td class="measured ledger__year">2020 a 2022</td>
+                <td class="ledger__role">Ecossistema Web e Inbound, FGM</td>
+                <td>Core Web Vitals, SEO na 1ª página e centenas de MQLs/mês</td>
+              </tr>
+              <tr>
+                <td class="measured ledger__year">2020</td>
+                <td class="ledger__role">Holding Costa Faria e Mineirinho</td>
+                <td>Portal B2B e Manual do Colaborador em InDesign</td>
+              </tr>
+              <tr>
+                <td class="measured ledger__year">2017 a 2020</td>
+                <td class="ledger__role">Palácio Snooker Pub</td>
+                <td>Tráfego pago e casa cheia em shows nacionais</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ledger__foot">
+            <span class="ledger__status">Atuação atual</span>
+            <span class="ledger__now">Especialista em CRM Salesforce e RevOps na FGM Dental Group</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-diff">
+      <div class="container">
+        <div class="section-head">
+          <h2>FGM Dental Group, antes e depois</h2>
+          <p class="lead">Migração do ecossistema web global com foco em velocidade, SEO e geração de demanda B2B.</p>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-pane">
+            <div class="diff-pane__bar diff-pane__bar--before">
+              <span class="diff-pane__tag">Versão anterior</span>
+              <span class="measured">Site v1 legado</span>
+            </div>
+            <figure class="diff-pane__figure">
+              <img src="FGM Dental Group/Site v1.webp" alt="Captura do site legado v1 da FGM Dental Group" width="1400" height="2779" loading="lazy" decoding="async" class="diff-pane__img diff-pane__img--legacy">
+            </figure>
+          </div>
+
+          <div class="diff-pane">
+            <div class="diff-pane__bar diff-pane__bar--after">
+              <span class="diff-pane__tag">Novo ecossistema</span>
+              <span class="measured">Site v2 otimizado</span>
+            </div>
+            <figure class="diff-pane__figure">
+              <img src="FGM Dental Group/Site v2.webp" alt="Captura do novo site v2 da FGM Dental Group" width="1400" height="697" loading="lazy" decoding="async" class="diff-pane__img">
+            </figure>
+          </div>
+        </div>
+
+        <div class="diff-summary">
+          <p>Catálogos, casos clínicos e eventos integrados ao RD Station e ao rastreamento via GTM.</p>
+          <div class="diff-summary__action">
+            <a href="case-fgm.html" class="btn">Abrir case FGM</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-index" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cases documentados</h2>
+          <p class="lead">Quatro projetos conduzidos entre indústria odontológica, alimentos B2B e entretenimento.</p>
+        </div>
+
+        <div class="case-index">
+          <article class="case-row">
+            <h3 class="case-row__title">FGM Dental Group</h3>
+            <span class="measured case-row__period">2020 a 2024</span>
+            <p class="case-row__desc">Ecossistema web corporativo, Inbound no RD Station, tracking via GTM e canal B2B de implantes.</p>
+            <a href="case-fgm.html" class="case-row__link">Ler case<span class="visually-hidden"> FGM Dental Group</span></a>
+          </article>
+
+          <article class="case-row">
+            <h3 class="case-row__title">Salesforce CRM e RevOps</h3>
+            <span class="measured case-row__period">Atual</span>
+            <p class="case-row__desc">Implementação global em 5 divisões, capacitação em São Paulo e 2 recordes de faturamento.</p>
+            <a href="case-salesforce.html" class="case-row__link">Ler case<span class="visually-hidden"> Salesforce CRM e RevOps</span></a>
+          </article>
+
+          <article class="case-row">
+            <h3 class="case-row__title">Costa Faria e Mineirinho</h3>
+            <span class="measured case-row__period">2020</span>
+            <p class="case-row__desc">Área digital da holding, novo site institucional B2B e Manual do Colaborador no InDesign.</p>
+            <a href="case-mineirinho.html" class="case-row__link">Ler case<span class="visually-hidden"> Costa Faria e Mineirinho</span></a>
+          </article>
+
+          <article class="case-row">
+            <h3 class="case-row__title">Palácio Snooker Pub</h3>
+            <span class="measured case-row__period">2017 a 2020</span>
+            <p class="case-row__desc">Direção de arte de flyers, tráfego pago hiper-localizado e casa cheia em shows nacionais.</p>
+            <a href="case-palacio.html" class="case-row__link">Ler case<span class="visually-hidden"> Palácio Snooker Pub</span></a>
+          </article>
+        </div>
+
+        <div class="case-gallery">
+          <figure class="case-shot">
+            <div class="case-shot__frame">
+              <img src="Pão de Queijo Mineirinho/Site institucional 1.webp" alt="Site institucional B2B do Pão de Queijo Mineirinho" width="1400" height="788" loading="lazy" decoding="async" class="case-shot__img">
+            </div>
+            <figcaption>Site institucional B2B do Pão de Queijo Mineirinho para captação de distribuidores.</figcaption>
+          </figure>
+
+          <figure class="case-shot">
+            <div class="case-shot__frame">
+              <img src="Palacio Snooker Pub/Flyers out-2019.webp" alt="Flyer promocional de eventos do Palácio Snooker Pub" width="1400" height="719" loading="lazy" decoding="async" class="case-shot__img">
+            </div>
+            <figcaption>Identidade visual de eventos e mídia paga que lotaram shows nacionais no Palácio.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-services" id="services">
+      <div class="container services-layout">
+        <div class="services-intro">
+          <h2>Onde atua</h2>
+          <p class="lead">Quatro frentes técnicas que conectam aquisição, dados e operação comercial.</p>
+        </div>
+
+        <ul class="service-list">
+          <li class="service-item">
+            <h3>Engenharia Web e SEO</h3>
+            <p>Migração de plataformas corporativas, arquitetura de informação, Core Web Vitals e ganho de tração orgânica.</p>
+          </li>
+          <li class="service-item">
+            <h3>Salesforce CRM e RevOps</h3>
+            <p>Implementação multi-divisão, capacitação de equipes comerciais, governança de dados e automação de processos.</p>
+          </li>
+          <li class="service-item">
+            <h3>Inbound e demanda B2B</h3>
+            <p>Funis no RD Station, réguas de nutrição e passagem qualificada de MQLs para o pipeline de vendas.</p>
+          </li>
+          <li class="service-item">
+            <h3>Analytics e mídia paga</h3>
+            <p>Rastreamento em Google Tag Manager para atribuição de ROI e campanhas de performance orientadas a conversão.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-contact" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <h2 id="contact-heading">Iniciar avaliação técnica</h2>
+          <p class="lead">Informe seu e-mail comercial para registrar o contato e abrir a conversa direta no WhatsApp.</p>
+        </div>
+
+        <form id="auditForm" class="audit-form" aria-labelledby="contact-heading" novalidate>
+          <label for="auditEmail" class="audit-form__label">E-mail comercial</label>
+          <div class="audit-form__row">
+            <input
+              id="auditEmail"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="send"
+              required
+              aria-describedby="auditStatus"
+              class="audit-form__input"
+              placeholder="nome@empresa.com.br"
+            >
+            <button id="auditBtn" type="submit" class="btn btn--primary">Solicitar auditoria</button>
+          </div>
+          <p id="auditStatus" role="status" aria-live="polite" class="audit-form__status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Quadros</strong>
+        <p>Revenue Operations, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="#services">Serviços</a></li>
+          <li><a href="#portfolio">Cases</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js" defer></script>
 </body>
 </html>
