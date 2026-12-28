@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: Engenharia de Digital Analytics e Server-side Tracking | Sean Avila Quadros</title>
+  <meta name="description" content="Arquitetura de mensuração com Google Tag Manager client-side e server-side (Stape), GA4, auditoria de eventos, persistência de UTMs e investigação de tráfego automatizado.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: Engenharia de Digital Analytics e Server-side Tracking | Sean Avila Quadros">
+  <meta property="og:description" content="Arquitetura de mensuração com Google Tag Manager client-side e server-side (Stape), GA4, auditoria de eventos, persistência de UTMs e investigação de tráfego automatizado.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>Engenharia de Digital Analytics e Server-side Tracking</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">Data e Marketing Engineering</span>
+          <span class="case-status case-status--prod">Em produção (auditorias contínuas)</span>
+        </div>
+        <p class="lead">Instrumentação digital client-side e server-side com Google Tag Manager, infraestrutura Stape e GA4, conectada ao ecossistema web corporativo, auditorias de qualidade de eventos e diagnóstico de atribuição.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Arquitetura tracking</dt>
+            <dd class="case-fact__value">GTM Web e Stape</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Ecossistema web</dt>
+            <dd class="case-fact__value">+250 mil acessos/mês</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Aquisição (contexto)</dt>
+            <dd class="case-fact__value">+100 mil leads (&lt; R$ 1)</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Qualidade de dados</dt>
+            <dd class="case-fact__value">Auditoria e UTMs</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Arquitetura de tracking e qualidade de eventos">
+            <button type="button" role="tab" id="tab-da-pipe" aria-selected="true" aria-controls="da-pipe" class="console-tab active" data-target="da-pipe">Trajetória do evento</button>
+            <button type="button" role="tab" id="tab-da-audit" aria-selected="false" aria-controls="da-audit" tabindex="-1" class="console-tab" data-target="da-audit">Qualidade e auditoria</button>
+            <button type="button" role="tab" id="tab-da-stack" aria-selected="false" aria-controls="da-stack" tabindex="-1" class="console-tab" data-target="da-stack">Ecossistema conectado</button>
+          </div>
+          <div class="console-viewport">
+            <div id="da-pipe" role="tabpanel" aria-labelledby="tab-da-pipe" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Fluxo de mensuração client-side e server-side</span>
+                <span class="console-view__note">Diagrama conceitual</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Origem</span>
+                  <span class="console-flow__name">Site e navegador</span>
+                  <span class="console-flow__desc">WordPress, formulários e parâmetros UTM</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Client-side</span>
+                  <span class="console-flow__name">GTM Web</span>
+                  <span class="console-flow__desc">Captura padronizada de eventos e conversões</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">Server-side</span>
+                  <span class="console-flow__name">GTM e Stape</span>
+                  <span class="console-flow__desc">Processamento e roteamento centralizado</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Destinos</span>
+                  <span class="console-flow__name">GA4 e mídia</span>
+                  <span class="console-flow__desc">Análise de navegação, origem e conversão</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Diagrama conceitual sem exposição de IDs de contêiner, domínios internos ou tokens.</p>
+            </div>
+            <div id="da-audit" role="tabpanel" aria-labelledby="tab-da-audit" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Governança e investigação de dados</span>
+                <span class="console-view__note console-view__note--accent">Evolução contínua</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Eventos e duplicidade</span>
+                  <p class="console-matrix__text">Auditoria de tags e investigação de possíveis duplicidades no GA4.</p>
+                </div>
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Tráfego automatizado</span>
+                  <p class="console-matrix__text">Investigação de padrões anômalos antes de interpretar demanda real.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">UTMs entre domínios</span>
+                  <p class="console-matrix__text">Persistência e transporte de parâmetros como requisito de evolução de atribuição.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">O server-side não substitui regras de mensuração nem validação contínua.</p>
+            </div>
+            <div id="da-stack" role="tabpanel" aria-labelledby="tab-da-stack" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Integração com captura e relacionamento</span>
+                <span class="console-view__note">Stack MarTech</span>
+              </div>
+              <dl class="console-kv">
+                <div class="console-kv__row">
+                  <dt>Ecossistema web</dt>
+                  <dd>WordPress, Elementor e JetEngine</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Mensuração</dt>
+                  <dd>GTM Web, GTM Server-side (Stape) e GA4</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Captura e evolução</dt>
+                  <dd>RD Station (legado) e evolução para Marketing Cloud e CloudPages</dd>
+                </div>
+              </dl>
+              <p class="console-view__foot">Indicadores de tráfego e leads refletem o ecossistema amplo de aquisição e web.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em produção (instrumentação digital implementada, com auditorias e evoluções contínuas).</strong> Atuei na configuração do ecossistema de aquisição e mensuração, na implementação de rastreamento e na investigação de inconsistências de dados.</p>
+            <p>A reconstrução do site corporativo contou com agência e equipe interna, sob minha coordenação e garantia de entrega; a engenharia de tracking integra essa frente técnica, sem atribuir a mim a totalidade do desenvolvimento web.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>A operação de aquisição digital precisa saber com confiabilidade de onde vêm os visitantes, quais interações representam conversões reais e como os sinais se comportam entre plataformas e domínios.</p>
+            <p>Configurações duplicadas, perda de parâmetros de campanha, implementações fragmentadas e acessos automatizados comprometem diretamente a qualidade da leitura de performance.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Base web corporativa:</strong> WordPress, Elementor e JetEngine integrados às ferramentas de marketing e formulários da operação.</li>
+              <li><strong>GTM Web (client-side):</strong> Instrumentação de eventos de navegação, submissões e encaminhamento estruturado de sinais.</li>
+              <li><strong>GTM Server-side (Stape):</strong> Processamento e roteamento server-side sobre infraestrutura Stape como camada dedicada da arquitetura de tracking.</li>
+              <li><strong>Google Analytics 4 e captura:</strong> Mensuração de jornada e conversões no GA4, coexistindo com a operação legada de RD Station e a evolução para Marketing Cloud e CloudPages.</li>
+              <li><strong>Auditoria e atribuição:</strong> Auditoria de tags e eventos, investigação de possíveis duplicidades no GA4, análise de tráfego automatizado e requisitos de persistência e transporte de UTMs entre domínios.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>Separar instrumentação client-side e processamento server-side organiza o roteamento dos eventos e reduz dependências dispersas no navegador. Ainda assim, o server-side não resolve automaticamente qualidade de dados, restrições de privacidade ou duplicidade, exigindo governança de mensuração e auditoria periódica.</p>
+            <p>A taxonomia também distingue <strong>eventos comportamentais</strong> de <strong>eventos com significado comercial</strong> (submissões e conversões), e investiga picos de tráfego automatizado antes de incorporá-los à leitura de demanda. As frentes de correção de duplicidades e transporte de UTMs seguem como processos contínuos de evolução.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e contexto do ecossistema</h2>
+          <div class="case-block__body">
+            <p>O ecossistema digital da FGM alcançou <strong>mais de 250 mil acessos mensais</strong> após a reconstrução do site, além de <strong>mais de 100 mil leads capturados</strong> com <strong>CPL inferior a R$ 1</strong> na operação de aquisição, indicadores públicos do trabalho amplo de web e mídia, não resultados isoladamente causados pelo server-side tracking.</p>
+            <p>Não há medição isolada publicada de aumento percentual de conversões rastreadas ou ganho específico de atribuição decorrente exclusivamente do GTM Server-side.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">FGM Dental Group, Web, Inbound e E-commerce B2B</span>
+            <span class="case-related__pillar">Digital Growth e Trajetória</span>
+            <a href="case-fgm.html" class="case-related__link">Ler case<span class="visually-hidden"> FGM Dental Group, Web, Inbound e E-commerce B2B</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Arquitetura de Dados e Resolução de Identidade</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-arquitetura-dados-sfmc.html" class="case-related__link">Ler case<span class="visually-hidden"> Arquitetura de Dados e Resolução de Identidade</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Automação de Customer Experience (NPS e CSAT)</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-cx-nps-csat.html" class="case-related__link">Ler case<span class="visually-hidden"> Automação de Customer Experience (NPS e CSAT)</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

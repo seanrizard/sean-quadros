@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: Comunicação Omnichannel Corporativa (WhatsApp e Digital Engagement) | Sean Avila Quadros</title>
+  <meta name="description" content="Estruturação do WhatsApp Business Platform integrado ao Salesforce Digital Engagement, governança de templates e consentimento, e capacitação nacional e internacional.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: Comunicação Omnichannel Corporativa (WhatsApp e Digital Engagement) | Sean Avila Quadros">
+  <meta property="og:description" content="Estruturação do WhatsApp Business Platform integrado ao Salesforce Digital Engagement, governança de templates e consentimento, e capacitação nacional e internacional.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>Comunicação Omnichannel Corporativa (WhatsApp)</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">Data e Marketing Engineering</span>
+          <span class="case-status case-status--prod">Em produção (evolução contínua)</span>
+        </div>
+        <p class="lead">Estruturação do canal oficial WhatsApp Business Platform integrado ao Salesforce Digital Engagement, com governança de perfis, templates e consentimento, trilha complementar de Marketing Cloud e capacitação nacional e internacional.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Canal oficial</dt>
+            <dd class="case-fact__value">WhatsApp Business</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Operação no CRM</dt>
+            <dd class="case-fact__value">Digital Engagement</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Governança</dt>
+            <dd class="case-fact__value">Templates e consentimento</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Contexto CRM (nov/2026)</dt>
+            <dd class="case-fact__value">170 usuários</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Arquitetura omnichannel do WhatsApp corporativo">
+            <button type="button" role="tab" id="tab-wa-flow" aria-selected="true" aria-controls="wa-flow" class="console-tab active" data-target="wa-flow">Fluxo operacional</button>
+            <button type="button" role="tab" id="tab-wa-tracks" aria-selected="false" aria-controls="wa-tracks" tabindex="-1" class="console-tab" data-target="wa-tracks">CRM vs. Marketing Cloud</button>
+            <button type="button" role="tab" id="tab-wa-gov" aria-selected="false" aria-controls="wa-gov" tabindex="-1" class="console-tab" data-target="wa-gov">Governança e adoção</button>
+          </div>
+          <div class="console-viewport">
+            <div id="wa-flow" role="tabpanel" aria-labelledby="tab-wa-flow" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Arquitetura omnichannel do WhatsApp oficial</span>
+                <span class="console-view__note">Digital Engagement</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Ponta</span>
+                  <span class="console-flow__name">Cliente</span>
+                  <span class="console-flow__desc">Interação comercial ou de atendimento</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Canal oficial</span>
+                  <span class="console-flow__name">WhatsApp API</span>
+                  <span class="console-flow__desc">Perfis oficiais e templates aprovados</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">Orquestração</span>
+                  <span class="console-flow__name">Messaging</span>
+                  <span class="console-flow__desc">Salesforce Digital Engagement</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Registro</span>
+                  <span class="console-flow__name">CRM</span>
+                  <span class="console-flow__desc">Histórico em Lead, Conta ou Contato</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Fluxo conceitual sem exposição de números, mensagens reais ou credenciais.</p>
+            </div>
+            <div id="wa-tracks" role="tabpanel" aria-labelledby="tab-wa-tracks" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Separação de trilhas de comunicação</span>
+                <span class="console-view__note">Dois contextos de uso</span>
+              </div>
+              <div class="console-matrix console-matrix--2">
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Conversa operacional (CRM)</span>
+                  <p class="console-matrix__text">Atendimento e vendas 1:1 via Digital Engagement, com vínculo direto ao histórico de Lead, Conta ou Contato.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Frente segmentada (SFMC)</span>
+                  <p class="console-matrix__text">Comunicações segmentadas discutidas via Marketing Cloud com ContactKey, telefone normalizado, idioma e consentimento.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Cada trilha segue regras próprias de uso, elegibilidade e consentimento.</p>
+            </div>
+            <div id="wa-gov" role="tabpanel" aria-labelledby="tab-wa-gov" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Governança de canal e capacitação</span>
+                <span class="console-view__note">Brasil, Latam e internacional</span>
+              </div>
+              <dl class="console-kv">
+                <div class="console-kv__row">
+                  <dt>Perfis e templates</dt>
+                  <dd>Aprovação de nomes de exibição e modelos oficiais</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Elegibilidade e opt-in</dt>
+                  <dd>Validação de consentimento antes de disparos automatizados</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Enablement de equipes</dt>
+                  <dd>Orientações práticas e capacitação nacional e internacional</dd>
+                </div>
+              </dl>
+              <p class="console-view__foot">Os 170 usuários representam o total geral do CRM, não exclusivos do WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em produção (canal oficial e integração ao CRM, com evolução operacional contínua).</strong> Atuei no contexto da implantação coletiva do Salesforce Digital Engagement e do WhatsApp Business Platform, contribuindo com requisitos operacionais, governança de comunicação, orientações aos usuários e evolução da integração com o CRM.</p>
+            <p>Também participei das discussões sobre comunicação via Marketing Cloud e da capacitação de equipes nacionais e internacionais, sem atribuir a mim a autoria integral da implantação técnica da plataforma ou da integração com a Meta.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>O WhatsApp é um canal estratégico para vendas e atendimento, mas seu uso descentralizado fragmenta o histórico e dificulta a continuidade das interações entre equipes.</p>
+            <p>Uma operação oficial exige conformidade com as políticas do canal, preservação do contexto de relacionamento no CRM e governança compatível com múltiplas áreas e mercados.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Canal oficial e CRM:</strong> WhatsApp Business Platform (Meta Business e Sinch) integrado ao Salesforce Digital Engagement e Messaging.</li>
+              <li><strong>Vínculo de identidade:</strong> Associação das interações a registros elegíveis de lead, conta ou contato, com personalização compatível com templates aprovados.</li>
+              <li><strong>Governança de canal:</strong> Gestão de nomes de exibição de perfis, aprovação de modelos de mensagens e regras oficiais de interação.</li>
+              <li><strong>Trilha complementar de Marketing Cloud:</strong> Frente discutida para comunicações segmentadas via WhatsApp apoiada em Data Extensions, ContactKey, telefone normalizado, localização/idioma e consentimento.</li>
+              <li><strong>Enablement e adoção:</strong> Orientações práticas de acesso, uso e capacitação para equipes de vendas e relacionamento em diferentes mercados.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>A arquitetura diferencia claramente a <strong>conversa operacional ligada ao CRM</strong> da <strong>comunicação segmentada de marketing</strong>, ambas exigem governança, mas obedecem a contextos e regras distintas. Manter o vínculo com a identidade do cliente evita criar um canal isolado da gestão de relacionamento.</p>
+            <p>Aprovação de modelos, nomes de exibição, validação de elegibilidade e consentimento foram tratados como requisitos estruturais da operação oficial, e a adoção pelos usuários foi encarada como parte integrante da entrega, não como etapa secundária.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e contexto operacional</h2>
+          <div class="case-block__body">
+            <p>O canal oficial entrou em utilização no ecossistema Salesforce, acompanhado de governança de perfis, templates, regras de envio e onboarding de usuários. Em novembro de 2026, a operação atingiu <strong>170 usuários no CRM</strong> (número geral da plataforma, não exclusivo de usuários ativos no WhatsApp).</p>
+            <p>A integração centraliza o histórico de relacionamento, amplia a rastreabilidade e sustenta a continuidade entre atendimento e venda. Não há volumes públicos de mensagens, taxas de leitura ou redução de tempo de atendimento atribuídos isoladamente ao canal.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">Arquitetura de Dados e Resolução de Identidade</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-arquitetura-dados-sfmc.html" class="case-related__link">Ler case<span class="visually-hidden"> Arquitetura de Dados e Resolução de Identidade</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Automação de Customer Experience (NPS e CSAT)</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-cx-nps-csat.html" class="case-related__link">Ler case<span class="visually-hidden"> Automação de Customer Experience (NPS e CSAT)</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Salesforce CRM e RevOps</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-salesforce.html" class="case-related__link">Ler case<span class="visually-hidden"> Salesforce CRM e RevOps</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

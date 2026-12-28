@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: Arquitetura de Dados e Resolução de Identidade (SFMC) | Sean Avila Quadros</title>
+  <meta name="description" content="Arquitetura de Data Extensions em três camadas (RAW, STAGING, MASTER), resolução de identidade, deduplicação, SQL e governança no Salesforce Marketing Cloud.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: Arquitetura de Dados e Resolução de Identidade (SFMC) | Sean Avila Quadros">
+  <meta property="og:description" content="Arquitetura de Data Extensions em três camadas (RAW, STAGING, MASTER), resolução de identidade, deduplicação, SQL e governança no Salesforce Marketing Cloud.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>Arquitetura de Dados e Resolução de Identidade</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">Data e Marketing Engineering</span>
+          <span class="case-status case-status--prod">Em produção (em evolução)</span>
+        </div>
+        <p class="lead">Estruturação de Data Extensions em três camadas (RAW, STAGING e MASTER), resolução de identidade com ContactKey persistente, consolidação de bases legadas do RD Station e governança internacional no Salesforce Marketing Cloud Engagement.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Modelagem</dt>
+            <dd class="case-fact__value">RAW, STAGING e MASTER</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Chave persistente</dt>
+            <dd class="case-fact__value">Resolução ContactKey</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Transformação</dt>
+            <dd class="case-fact__value">SQL e Automation Studio</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Escopo geográfico</dt>
+            <dd class="case-fact__value">Brasil, Latam e internacional</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Camadas da arquitetura de dados no Marketing Cloud">
+            <button type="button" role="tab" id="tab-sfmc-layers" aria-selected="true" aria-controls="sfmc-layers" class="console-tab active" data-target="sfmc-layers">Camadas de dados</button>
+            <button type="button" role="tab" id="tab-sfmc-id" aria-selected="false" aria-controls="sfmc-id" tabindex="-1" class="console-tab" data-target="sfmc-id">Resolução de identidade</button>
+            <button type="button" role="tab" id="tab-sfmc-norm" aria-selected="false" aria-controls="sfmc-norm" tabindex="-1" class="console-tab" data-target="sfmc-norm">Normalização e consentimento</button>
+          </div>
+          <div class="console-viewport">
+            <div id="sfmc-layers" role="tabpanel" aria-labelledby="tab-sfmc-layers" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Pipeline de Data Extensions no Marketing Cloud</span>
+                <span class="console-view__note">Arquitetura em 3 camadas</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Camada 1</span>
+                  <span class="console-flow__name">RAW</span>
+                  <span class="console-flow__desc">Captura bruta de eventos e origens com ID de submissão</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Camada 2</span>
+                  <span class="console-flow__name">STAGING</span>
+                  <span class="console-flow__desc">SQL para normalização, deduplicação e match com CRM</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">Camada 3</span>
+                  <span class="console-flow__name">MASTER</span>
+                  <span class="console-flow__desc">Identidade consolidada com ContactKey persistente</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Ativação</span>
+                  <span class="console-flow__name">Audiências</span>
+                  <span class="console-flow__desc">Data Extensions enviáveis para Email Studio e Journey Builder</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Nomes abstratos de camadas: separação estrita entre captura de eventos, tratamento e ativação.</p>
+            </div>
+            <div id="sfmc-id" role="tabpanel" aria-labelledby="tab-sfmc-id" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Hierarquia de resolução de chaves</span>
+                <span class="console-view__note">Fluxo lógico</span>
+              </div>
+              <dl class="console-kv">
+                <div class="console-kv__row">
+                  <dt>Prioridade 1, Match CRM</dt>
+                  <dd>Reaproveita identificador sincronizado (Contact ou Lead)</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Prioridade 2, Base Master</dt>
+                  <dd>Mantém ContactKey existente e preserva origens para auditoria</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Prioridade 3, Novo registro</dt>
+                  <dd>Gera nova chave somente quando não existe correspondência</dd>
+                </div>
+              </dl>
+              <p class="console-view__foot">Consolidação de bases legadas do RD Station com bases regionais e de Estética.</p>
+            </div>
+            <div id="sfmc-norm" role="tabpanel" aria-labelledby="tab-sfmc-norm" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Padronização internacional e governança</span>
+                <span class="console-view__note">AMPscript, SSJS e SQL</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Padronização</span>
+                  <p class="console-matrix__text">Telefones internacionais, país, estado e capitalização padronizados na camada STAGING.</p>
+                </div>
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Consentimento</span>
+                  <p class="console-matrix__text">Audiências enviáveis tratadas separadamente da identidade mestre e do vínculo de assinante.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Auditoria</span>
+                  <p class="console-matrix__text">Preservação de origem e distinção entre registros de Data Extensions e contatos faturáveis.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Volume absoluto da base omitido por cautela de sigilo corporativo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em produção (operação de Marketing Cloud existente, com arquitetura em evolução).</strong> Atuei na estruturação das bases, na definição das regras de identificação e deduplicação, nas consultas SQL, na organização das audiências e no desenho dos fluxos de integração e captura.</p>
+            <p>Conduzi essas atividades no contexto da implantação coletiva do Salesforce, na qual atuei como um dos key users. A consolidação de uma base mestre foi realizada; a ativação integral de todos os fluxos e regras planejados segue em evolução.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>A operação de marketing recebia dados de múltiplas origens, entre elas o RD Station legado, formulários, bases regionais e registros do CRM. Um mesmo indivíduo podia aparecer em diferentes sistemas com identificadores, telefones, e-mails e atributos divergentes.</p>
+            <p>Sem uma camada consistente de identidade, a segmentação e o relacionamento multicanal ficam vulneráveis a duplicidades, inconsistência de chaves e fragmentação do histórico.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>RAW:</strong> Data Extensions de captura que preservam eventos e origens, com identificador de submissão para distinguir cada registro recebido.</li>
+              <li><strong>STAGING:</strong> Processamento e normalização via SQL no Automation Studio, deduplicação, busca de correspondência em dados sincronizados do Salesforce e preparação dos registros.</li>
+              <li><strong>MASTER:</strong> Identidade consolidada com <strong>ContactKey</strong> persistente, atributos normalizados e informações de origem, mercado e relacionamento.</li>
+              <li><strong>Audiências de ativação:</strong> Data Extensions específicas (incluindo enviáveis quando aplicável) para segmentação e uso no Email Studio, Journey Builder e canais previstos.</li>
+              <li><strong>Regras de resolução e padronização:</strong> Prioridade para correspondência com registros conhecidos do CRM (contatos, leads e contas conforme o fluxo), reaproveitamento de chave da base mestre e criação de nova chave somente quando não há identidade resolvida, somadas à padronização internacional de telefones, país, estado, capitalização, origem e consentimento.</li>
+              <li><strong>Stack utilizada:</strong> Marketing Cloud Engagement, Data Extensions, Automation Studio, SQL, CloudPages com AMPscript e SSJS, dados sincronizados do Salesforce e migração de bases legadas do RD Station.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>Separar captura, tratamento e ativação evita misturar histórico de eventos com dados consolidados de identidade. Chaves de submissão nunca são confundidas com uma identidade persistente, e o reaproveitamento de <strong>ContactKey</strong> reduz a criação de identidades duplicadas desnecessárias.</p>
+            <p>Embora a deduplicação por e-mail tenha sido empregada na consolidação de bases legadas, a arquitetura reconhece que um e-mail não é necessariamente um identificador universal de pessoa, por isso prevê relacionamento com identificadores do CRM e preservação de origem para auditoria. Audiências enviáveis foram tratadas separadamente da identidade mestre, considerando consentimento, vínculo de assinante e a distinção entre registros em Data Extensions e contatos do Marketing Cloud.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e impacto esperado</h2>
+          <div class="case-block__body">
+            <p>Foi consolidada uma base mestre de identidade a partir de diferentes bases regionais e de Estética, com reaproveitamento ou geração controlada de ContactKeys, mapeamento de origens e validação de uma única chave por e-mail na base processada (o volume absoluto não é divulgado por cautela de sigilo).</p>
+            <p>A arquitetura foi desenhada para elevar a consistência da segmentação, reduzir duplicidades e facilitar a governança do relacionamento multicanal. Não há percentual mensurado de redução de duplicidades, economia de contatos faturáveis ou ganho de entregabilidade atribuído ao conjunto da solução.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">Automação de Customer Experience (NPS e CSAT)</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-cx-nps-csat.html" class="case-related__link">Ler case<span class="visually-hidden"> Automação de Customer Experience (NPS e CSAT)</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Comunicação Omnichannel Corporativa (WhatsApp)</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-omnichannel-whatsapp.html" class="case-related__link">Ler case<span class="visually-hidden"> Comunicação Omnichannel Corporativa (WhatsApp)</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">ABM, Segmentação e Reativação B2B</span>
+            <span class="case-related__pillar">AI e Commercial Intelligence</span>
+            <a href="case-abm-reativacao.html" class="case-related__link">Ler case<span class="visually-hidden"> ABM, Segmentação e Reativação B2B</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

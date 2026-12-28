@@ -84,4 +84,88 @@ document.addEventListener('DOMContentLoaded', () => {
       window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
+
+  // 3. Accessible ARIA Tabs for Case Console Panels
+  document.querySelectorAll('.console-panel').forEach((panel) => {
+    const tabs = Array.from(panel.querySelectorAll('.console-tab'));
+    if (!tabs.length) return;
+
+    const activateTab = (tab) => {
+      const targetId = tab.getAttribute('data-target');
+      tabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.classList.toggle('active', isSelected);
+        t.setAttribute('aria-selected', String(isSelected));
+        t.tabIndex = isSelected ? 0 : -1;
+      });
+
+      panel.querySelectorAll('.console-view').forEach((view) => {
+        view.classList.toggle('hidden', view.id !== targetId);
+      });
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const nextIdx = e.key === 'ArrowRight'
+            ? (idx + 1) % tabs.length
+            : (idx - 1 + tabs.length) % tabs.length;
+          tabs[nextIdx].focus();
+          activateTab(tabs[nextIdx]);
+        }
+      });
+    });
+  });
+
+  // 4. Slideshow for Palácio Flyers (respects prefers-reduced-motion)
+  const slides = document.querySelectorAll('.slideshow-img');
+  const slideshowToggleBtn = document.getElementById('slideshowToggleBtn');
+  if (slides.length > 0) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentSlide = 0;
+    let slideshowPaused = reducedMotion.matches;
+    let slideTimer = null;
+
+    const loadSlide = (idx) => {
+      const img = slides[idx];
+      if (img && !img.getAttribute('src') && img.dataset.src) {
+        img.src = img.dataset.src;
+      }
+    };
+
+    const syncSlideshow = () => {
+      if (slideshowToggleBtn) {
+        slideshowToggleBtn.textContent = slideshowPaused ? 'Retomar slideshow' : 'Pausar slideshow';
+      }
+      if (!slideshowPaused && !slideTimer) {
+        loadSlide((currentSlide + 1) % slides.length);
+        slideTimer = setInterval(() => {
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          loadSlide(currentSlide);
+          loadSlide((currentSlide + 1) % slides.length);
+          slides[currentSlide].classList.add('active');
+        }, 1800);
+      } else if (slideshowPaused && slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    };
+
+    if (slideshowToggleBtn) {
+      slideshowToggleBtn.addEventListener('click', () => {
+        slideshowPaused = !slideshowPaused;
+        syncSlideshow();
+      });
+    }
+
+    reducedMotion.addEventListener('change', (e) => {
+      slideshowPaused = e.matches;
+      syncSlideshow();
+    });
+
+    syncSlideshow();
+  }
 });

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: Inteligência Comercial Proativa com IA | Sean Avila Quadros</title>
+  <meta name="description" content="Protótipo funcional Commercial Intelligence Hub: camada corporativa de inteligência comercial desacoplada do CRM com motor de regras determinístico em Node.js.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: Inteligência Comercial Proativa com IA | Sean Avila Quadros">
+  <meta property="og:description" content="Protótipo funcional Commercial Intelligence Hub: camada corporativa de inteligência comercial desacoplada do CRM com motor de regras determinístico em Node.js.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>Inteligência Comercial Proativa com IA</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">AI e Commercial Intelligence</span>
+          <span class="case-status case-status--proto">Protótipo funcional</span>
+        </div>
+        <p class="lead">Idealização e prototipação do Commercial Intelligence Hub: uma camada corporativa de inteligência comercial desacoplada do fornecedor de CRM, desenhada para transformar registros em alertas e recomendações operacionais.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Estágio atual</dt>
+            <dd class="case-fact__value">Protótipo funcional</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Arquitetura</dt>
+            <dd class="case-fact__value">Desacoplada do CRM</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Motor de análise</dt>
+            <dd class="case-fact__value">Node.js com regras</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Validação técnica</dt>
+            <dd class="case-fact__value">11 de 11 testes ok</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Visões da arquitetura de Inteligência Comercial">
+            <button type="button" role="tab" id="tab-ia-arch" aria-selected="true" aria-controls="ia-arch" class="console-tab active" data-target="ia-arch">Arquitetura de referência</button>
+            <button type="button" role="tab" id="tab-ia-demo" aria-selected="false" aria-controls="ia-demo" tabindex="-1" class="console-tab" data-target="ia-demo">Alerta demonstrativo</button>
+            <button type="button" role="tab" id="tab-ia-gov" aria-selected="false" aria-controls="ia-gov" tabindex="-1" class="console-tab" data-target="ia-gov">Governança e evolução</button>
+          </div>
+          <div class="console-viewport">
+            <div id="ia-arch" role="tabpanel" aria-labelledby="tab-ia-arch" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Commercial Intelligence Hub</span>
+                <span class="console-view__note">Protótipo vs. arquitetura proposta</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index console-flow__index--muted">Proposta</span>
+                  <span class="console-flow__name">CRM e ERP</span>
+                  <span class="console-flow__desc">Fontes externas (JSON simulado no protótipo)</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">No protótipo</span>
+                  <span class="console-flow__name">Motor Node.js</span>
+                  <span class="console-flow__desc">Regras determinísticas verificáveis de desvio</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">No protótipo</span>
+                  <span class="console-flow__name">Recomendações</span>
+                  <span class="console-flow__desc">Alertas, prioridades e planos de ação locais</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index console-flow__index--muted">Evolução</span>
+                  <span class="console-flow__name">Camada de IA</span>
+                  <span class="console-flow__desc">Síntese contextual e interação natural</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Protótipo local sem acesso ou gravação em registros produtivos do CRM.</p>
+            </div>
+            <div id="ia-demo" role="tabpanel" aria-labelledby="tab-ia-demo" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Simulação de alerta e ação recomendada</span>
+                <span class="console-view__note console-view__note--accent">Dados sintéticos</span>
+              </div>
+              <dl class="console-kv">
+                <div class="console-kv__row">
+                  <dt>Perfil de visualização</dt>
+                  <dd>Vendedor externo em carteira simulada</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Alerta determinístico</dt>
+                  <dd>Desvio de ritmo em relação à meta mensal detectado</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Ação sugerida</dt>
+                  <dd>Priorizar contas ativas sem pedido no ciclo atual</dd>
+                </div>
+              </dl>
+              <p class="console-view__foot">Cenário fictício: recomendar uma ação não autoriza execução automática no CRM.</p>
+            </div>
+            <div id="ia-gov" role="tabpanel" aria-labelledby="tab-ia-gov" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Princípios de governança e portabilidade</span>
+                <span class="console-view__note">11 de 11 testes aprovados</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Portabilidade</span>
+                  <p class="console-matrix__text">Lógica de negócio desacoplada da interface e do fornecedor de CRM.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Determinismo</span>
+                  <p class="console-matrix__text">Regras verificáveis para desvios antes de qualquer camada generativa.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Rastreabilidade</span>
+                  <p class="console-matrix__text">Separação estrita entre recomendação e alteração de registros.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Validação estritamente técnica do protótipo, sem validação comercial ou produtiva.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Protótipo funcional (não implantado em produção).</strong> Idealizei a necessidade de uma camada corporativa de inteligência comercial que não dependesse integralmente do Salesforce. Defini o problema de negócio, a prioridade para gestores e vendedores internos e externos, o requisito de portabilidade e o escopo do primeiro protótipo.</p>
+            <p>A implementação demonstrativa foi desenvolvida com assistência de IA a partir desse direcionamento. Não se trata de uma solução implantada na operação da empresa.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>Um CRM centraliza os registros comerciais, mas isso não garante que a organização aproveite proativamente todas as informações disponíveis. Gestores e vendedores ainda precisam consultar relatórios, interpretar desvios manualmente e decidir quais clientes priorizar.</p>
+            <p>A proposta foi desenhar uma camada capaz de transformar dados em diagnósticos e recomendações operacionais, preservando a liberdade corporativa de evoluir ou substituir o sistema de origem no futuro.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Commercial Intelligence Hub:</strong> Protótipo composto por interface HTML local e motor de regras independente em Node.js, operando sobre dados simulados estruturados em JSON.</li>
+              <li><strong>Separação de responsabilidades:</strong> Desacoplamento claro entre dados de entrada, lógica de análise e interface de consumo; a integração efetiva com Salesforce e ERP foi mapeada como evolução, não implementada no protótipo.</li>
+              <li><strong>Experiência por perfil:</strong> Visões segmentadas por perfil de usuário, filtros, alertas de desempenho, desvios em relação às metas e recomendações de ações.</li>
+              <li><strong>Planos de ação locais:</strong> Recursos de acompanhamento e exportação operando localmente, sem acesso a registros produtivos ou gravação no CRM.</li>
+              <li><strong>Visão evolutiva:</strong> Arquitetura futura na qual CRM, ERP e demais fontes abastecem serviços especializados, mantendo o CRM como sistema de registro oficial enquanto estiver em uso.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>A regra de negócio foi desenhada para ser independente da interface e do fornecedor do CRM. Priorizei <strong>regras determinísticas verificáveis</strong> para identificar desvios, evitando depender de interpretações não controladas de um modelo de linguagem. A IA entra como camada evolutiva de síntese, contextualização e interação natural; não há confirmação de agente autônomo integrado ao protótipo.</p>
+            <p>A distinção entre <strong>recomendação e execução</strong> também é central: propor uma ação não autoriza automaticamente a alteração de um pedido, cadastro ou tarefa. Permissões, rastreabilidade e delimitação de ações foram definidos como requisitos de evolução, e indicadores sem fonte disponível não são tratados como diagnósticos calculáveis.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e impacto esperado</h2>
+          <div class="case-block__body">
+            <p>Foi entregue um protótipo navegável e testável com alertas, recomendações e planos de ação sobre cenários fictícios. A validação técnica registrou <strong>11 de 11 testes aprovados</strong>, resultado estritamente técnico, que não representa validação comercial ou produtiva.</p>
+            <p>O impacto esperado é reduzir o esforço de interpretação de relatórios, antecipar desvios de desempenho, apoiar a priorização de carteiras e transformar diagnósticos em ações acompanháveis. Não foram mensurados ganhos reais de produtividade, faturamento ou conversão.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">BI e Inteligência de Performance Comercial</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-bi-performance.html" class="case-related__link">Ler case<span class="visually-hidden"> BI e Inteligência de Performance Comercial</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">ABM, Segmentação e Reativação B2B</span>
+            <span class="case-related__pillar">AI e Commercial Intelligence</span>
+            <a href="case-abm-reativacao.html" class="case-related__link">Ler case<span class="visually-hidden"> ABM, Segmentação e Reativação B2B</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Pedidos+, Sales Enablement</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-pedidos-plus.html" class="case-related__link">Ler case<span class="visually-hidden"> Pedidos+, Sales Enablement</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

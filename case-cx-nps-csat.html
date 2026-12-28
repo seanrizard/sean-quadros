@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: Automação de Customer Experience (NPS e CSAT) | Sean Avila Quadros</title>
+  <meta name="description" content="Estruturação automatizada de pesquisas NPS anual e CSAT (30, 90, 180 dias e pós-atendimento) no Salesforce Marketing Cloud com CloudPages, AMPscript/SSJS e controle de duplicidade.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: Automação de Customer Experience (NPS e CSAT) | Sean Avila Quadros">
+  <meta property="og:description" content="Estruturação automatizada de pesquisas NPS anual e CSAT (30, 90, 180 dias e pós-atendimento) no Salesforce Marketing Cloud com CloudPages, AMPscript/SSJS e controle de duplicidade.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>Automação de Customer Experience (NPS e CSAT)</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">Data e Marketing Engineering</span>
+          <span class="case-status case-status--dev">Em desenvolvimento (em evolução)</span>
+        </div>
+        <p class="lead">Estruturação de uma operação automatizada de pesquisas de satisfação baseada no ciclo de vida do cliente no Salesforce Marketing Cloud, combinando regras de elegibilidade, CloudPages em AMPscript e SSJS e prevenção de respostas duplicadas.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Percepção de marca</dt>
+            <dd class="case-fact__value">NPS anual</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Ciclo pós-compra</dt>
+            <dd class="case-fact__value">CSAT 30, 90 e 180 dias</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Relacionamento</dt>
+            <dd class="case-fact__value">CSAT pós-atendimento</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Stack principal</dt>
+            <dd class="case-fact__value">SFMC e CloudPages</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Jornada e arquitetura das pesquisas de CX">
+            <button type="button" role="tab" id="tab-cx-timeline" aria-selected="true" aria-controls="cx-timeline" class="console-tab active" data-target="cx-timeline">Linha do tempo CX</button>
+            <button type="button" role="tab" id="tab-cx-flow" aria-selected="false" aria-controls="cx-flow" tabindex="-1" class="console-tab" data-target="cx-flow">Disparo e validação</button>
+            <button type="button" role="tab" id="tab-cx-model" aria-selected="false" aria-controls="cx-model" tabindex="-1" class="console-tab" data-target="cx-model">Modelo de dados</button>
+          </div>
+          <div class="console-viewport">
+            <div id="cx-timeline" role="tabpanel" aria-labelledby="tab-cx-timeline" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Ciclo de vida de pesquisas NPS e CSAT</span>
+                <span class="console-view__note console-view__note--accent">Condicionado à categoria e ao evento</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">30 dias</span>
+                  <span class="console-flow__name">CSAT novos</span>
+                  <span class="console-flow__desc">Clientes recém-adquiridos na base</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index console-flow__index--muted">90 dias</span>
+                  <span class="console-flow__name">Fluxo previsto</span>
+                  <span class="console-flow__desc">Marco intermediário com categoria em definição</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">180 dias</span>
+                  <span class="console-flow__name">CSAT kit</span>
+                  <span class="console-flow__desc">Compradores de kit de Implantes</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Contínuo</span>
+                  <span class="console-flow__name">NPS e Central</span>
+                  <span class="console-flow__desc">NPS anual e CSAT pós-atendimento</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Disparos condicionados à categoria, ao evento aplicável e às regras de exclusão.</p>
+            </div>
+            <div id="cx-flow" role="tabpanel" aria-labelledby="tab-cx-flow" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Pipeline de elegibilidade e controle de duplicidade</span>
+                <span class="console-view__note">SQL, AMPscript e SSJS</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 1</span>
+                  <span class="console-flow__name">Elegibilidade</span>
+                  <span class="console-flow__desc">SQL aplica regras e exclui inadimplentes</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 2</span>
+                  <span class="console-flow__name">Disparo</span>
+                  <span class="console-flow__desc">Evento registrado no Marketing Cloud</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">Etapa 3</span>
+                  <span class="console-flow__name">CloudPage</span>
+                  <span class="console-flow__desc">Validação de identidade e estado da resposta</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 4</span>
+                  <span class="console-flow__name">Persistência</span>
+                  <span class="console-flow__desc">Resposta gravada uma única vez por evento</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Sem exposição de identificadores internos, endpoints ou critérios comerciais confidenciais.</p>
+            </div>
+            <div id="cx-model" role="tabpanel" aria-labelledby="tab-cx-model" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Separação de entidades em Data Extensions</span>
+                <span class="console-view__note">Governança CX</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Audiência</span>
+                  <p class="console-matrix__text">Define quem está elegível conforme frente, marco e regras de exclusão.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Eventos</span>
+                  <p class="console-matrix__text">Registra quando cada pesquisa foi gerada e seu estado de conclusão.</p>
+                </div>
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Respostas</span>
+                  <p class="console-matrix__text">Armazena avaliações vinculadas ao evento, bloqueando duplicidade.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Componentes em estruturação e evolução junto à Central de Relacionamento.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em desenvolvimento (automações e componentes em estruturação e evolução).</strong> Atuei na definição das regras de disparo junto ao contexto da Central de Relacionamento, no desenho das audiências e eventos, na estruturação das Data Extensions e na evolução de CloudPages para coleta e validação das respostas.</p>
+            <p>A solução envolve áreas de negócio, atendimento e tecnologia; nem todos os fluxos previstos possuem confirmação de operação ponta a ponta em produção.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>A medição da satisfação precisa ocorrer no momento adequado da jornada e respeitar as particularidades de cada frente comercial. Pesquisas enviadas sem controle de elegibilidade ou frequência geram duplicidade, desgaste no relacionamento e resultados distorcidos.</p>
+            <p>Era necessário estruturar uma arquitetura capaz de diferenciar satisfação pós-atendimento, experiência pós-aquisição e percepção periódica da marca.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Integração CRM e Marketing Cloud:</strong> Salesforce como fonte de atributos comerciais, registros de clientes e eventos de atendimento; Marketing Cloud Engagement para seleção, automação e disparo.</li>
+              <li><strong>Modelo de Data Extensions:</strong> Separação entre tabelas de audiência, histórico de eventos e respostas, vinculadas ao identificador elegível do CRM.</li>
+              <li><strong>Automação e formulários:</strong> SQL e Automation Studio para critérios de elegibilidade e atualização de estado; CloudPages com AMPscript e/ou SSJS para exibição, validação e persistência controlada.</li>
+              <li><strong>Regras de ciclo de vida:</strong> NPS anual (Dentística e Implantes), CSAT de 30 dias (clientes novos), marco previsto de 90 dias, CSAT de 180 dias (compradores de kit de Implantes) e CSAT pós-atendimento da Central.</li>
+              <li><strong>Elegibilidade e exclusões:</strong> Exclusão de clientes inadimplentes conforme regra de negócio e bloqueio de múltiplas respostas para o mesmo evento de pesquisa.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>O desenho é orientado pelo <strong>ciclo de vida do cliente</strong>, evitando campanhas genéricas desconectadas do contexto. Separar audiência, evento e resposta permite rastrear com precisão quem é elegível, quando a pesquisa foi emitida e se já foi concluída.</p>
+            <p>O controle de duplicidade atua em duas camadas, na seleção da audiência e no processamento do formulário. Além disso, a validação do respondente foi tratada separadamente da exposição pública de identificadores de clientes, reconhecendo que um identificador em URL, isoladamente, não constitui autenticação robusta.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Objetivo e impacto esperado</h2>
+          <div class="case-block__body">
+            <p>Foram estruturadas regras de acionamento por ciclo de relacionamento, modelos de dados dedicados e mecanismos de validação e registro de respostas. O objetivo é padronizar os disparos, eliminar duplicidades e viabilizar leituras segmentadas de satisfação por frente de negócio.</p>
+            <p>Não há volume público de respostas, taxa de resposta, nota de NPS/CSAT ou evolução de satisfação atribuível à automação divulgados neste portfólio.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">Arquitetura de Dados e Resolução de Identidade</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-arquitetura-dados-sfmc.html" class="case-related__link">Ler case<span class="visually-hidden"> Arquitetura de Dados e Resolução de Identidade</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Comunicação Omnichannel Corporativa (WhatsApp)</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-omnichannel-whatsapp.html" class="case-related__link">Ler case<span class="visually-hidden"> Comunicação Omnichannel Corporativa (WhatsApp)</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Salesforce CRM e RevOps</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-salesforce.html" class="case-related__link">Ler case<span class="visually-hidden"> Salesforce CRM e RevOps</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

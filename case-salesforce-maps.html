@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: Inteligência Territorial e Força de Vendas (Salesforce Maps) | Sean Avila Quadros</title>
+  <meta name="description" content="Digitalização da força de vendas externa com Salesforce Maps: geolocalização, roteirização, check-in/check-out, formulários de visita, mapas de calor e 59.978 visitas no CRM.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: Inteligência Territorial e Força de Vendas (Salesforce Maps) | Sean Avila Quadros">
+  <meta property="og:description" content="Digitalização da força de vendas externa com Salesforce Maps: geolocalização, roteirização, check-in/check-out, formulários de visita, mapas de calor e 59.978 visitas no CRM.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>Inteligência Territorial e Força de Vendas (Salesforce Maps)</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">RevOps e Sales Enablement</span>
+          <span class="case-status case-status--prod">Em produção</span>
+        </div>
+        <p class="lead">Digitalização da rotina comercial externa com Salesforce Maps: geolocalização de contas e prospects, roteirização, check-in e check-out em campo, formulários contextuais e capacitação presencial da força de vendas.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Visitas no CRM (nov/2026)</dt>
+            <dd class="case-fact__value">59.978 visitas</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Operação geral CRM</dt>
+            <dd class="case-fact__value">170 usuários</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Proximidade em campo</dt>
+            <dd class="case-fact__value">Check-in com raio de 1 km</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Capacitação</dt>
+            <dd class="case-fact__value">Presencial em São Paulo</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Fluxo operacional do Salesforce Maps">
+            <button type="button" role="tab" id="tab-maps-flow" aria-selected="true" aria-controls="maps-flow" class="console-tab active" data-target="maps-flow">Fluxo de visita em campo</button>
+            <button type="button" role="tab" id="tab-maps-layers" aria-selected="false" aria-controls="maps-layers" tabindex="-1" class="console-tab" data-target="maps-layers">Camadas territoriais</button>
+            <button type="button" role="tab" id="tab-maps-scale" aria-selected="false" aria-controls="maps-scale" tabindex="-1" class="console-tab" data-target="maps-scale">Escala e contexto</button>
+          </div>
+          <div class="console-viewport">
+            <div id="maps-flow" role="tabpanel" aria-labelledby="tab-maps-flow" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Rotina de campo integrada ao CRM</span>
+                <span class="console-view__note">Sales Cloud e Salesforce Maps</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 1</span>
+                  <span class="console-flow__name">Check-in</span>
+                  <span class="console-flow__desc">Registro de presença como atividade (raio de 1 km)</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">Etapa 2</span>
+                  <span class="console-flow__name">Formulário</span>
+                  <span class="console-flow__desc">Propósito, estágio e percepção comercial ou educacional</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 3</span>
+                  <span class="console-flow__name">Check-out</span>
+                  <span class="console-flow__desc">Encerramento estruturado da visita em campo</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 4</span>
+                  <span class="console-flow__name">Próxima ação</span>
+                  <span class="console-flow__desc">Continuidade vinculada à carteira e relatórios</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Conectando atividade de campo, histórico da conta e acompanhamento gerencial.</p>
+            </div>
+            <div id="maps-layers" role="tabpanel" aria-labelledby="tab-maps-layers" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Inteligência territorial e cobertura</span>
+                <span class="console-view__note">Contas e leads</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Geolocalização</span>
+                  <p class="console-matrix__text">Contas e prospects plotados no mapa para planejamento de carteira.</p>
+                </div>
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Roteirização</span>
+                  <p class="console-matrix__text">Organização de agenda, rotas de deslocamento e áreas de cobertura.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Mapas de calor</span>
+                  <p class="console-matrix__text">Visualização de concentração e lacunas geográficas de atendimento.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Frentes comerciais e educacionais com campos adequados ao objetivo de cada visita.</p>
+            </div>
+            <div id="maps-scale" role="tabpanel" aria-labelledby="tab-maps-scale" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Indicadores gerais da operação CRM em novembro de 2026</span>
+                <span class="console-view__note">Resultado coletivo</span>
+              </div>
+              <dl class="console-kv">
+                <div class="console-kv__row">
+                  <dt>Visitas registradas no CRM</dt>
+                  <dd>59.978 visitas</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Usuários operando no Salesforce</dt>
+                  <dd>170 usuários ativos</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Escopo dos números</dt>
+                  <dd>Indicadores gerais da operação CRM, não isolados exclusivamente ao Maps</dd>
+                </div>
+              </dl>
+              <p class="console-view__foot">A implantação e os resultados de utilização são coletivos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em produção (implantação e resultados coletivos).</strong> Atuei como um dos key users no projeto multidisciplinar de implantação do Salesforce, incluindo Salesforce Maps, apoiando a tradução das necessidades de campo em requisitos, a estruturação do processo de visitas, os treinamentos presenciais em São Paulo e a adoção.</p>
+            <p>Também participei da evolução dos formulários e indicadores de acompanhamento da operação externa.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>Uma força de vendas externa precisa planejar deslocamentos, visualizar a distribuição geográfica dos clientes e registrar interações em campo de maneira padronizada.</p>
+            <p>Sem um processo integrado ao CRM, as visitas ficam desconectadas do cadastro, da próxima ação comercial e da evolução da carteira, dificultando a leitura gerencial.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Sales Cloud e Salesforce Maps:</strong> Representação geográfica de contas e leads (clientes e prospects) diretamente sobre a base do CRM.</li>
+              <li><strong>Visualização e planejamento:</strong> Camadas de visualização, planejamento territorial, roteirização, agenda e mapas de calor.</li>
+              <li><strong>Fluxo de visita estruturado:</strong> Check-in registrado como atividade (com regra de proximidade geográfica de raio de 1 km discutida no desenho), preenchimento de formulário contextual e check-out.</li>
+              <li><strong>Formulários por contexto:</strong> Campos específicos contemplando propósito da visita, estágio, percepção comercial ou educacional e próxima ação.</li>
+              <li><strong>Relatórios e acompanhamento:</strong> Conexão da rotina de campo com relatórios de atividade, carteira e pedidos.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>O mapa foi concebido não apenas como ferramenta de navegação, mas como <strong>interface de gestão de carteira e coleta estruturada de dados em campo</strong>. O registro de presença (check-in e check-out) e o formulário se complementam: um documenta a interação e o outro captura o contexto da conversa.</p>
+            <p>Como frentes educacionais e comerciais possuem objetivos distintos, campos e estágios foram adaptados à natureza de cada visita. Além disso, os relatórios evitam assumir causalidade automática entre visita e pedido, contextualizando atividade, compra e próxima ação de forma rigorosa.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e escala operacional</h2>
+          <div class="case-block__body">
+            <p>Em novembro de 2026, a operação Salesforce contabilizava <strong>59.978 visitas registradas</strong> e <strong>170 usuários no CRM</strong>. Esses indicadores refletem a escala coletiva da operação Salesforce, não correspondem ao total exclusivo de usuários do Maps nem comprovam que todas as visitas foram registradas via aplicativo.</p>
+            <p>A estrutura apoia a organização de agenda, a rastreabilidade das interações e a visibilidade territorial; não há medição validada de quilômetros economizados ou conversão incremental atribuída isoladamente ao Maps.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">Salesforce CRM e RevOps</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-salesforce.html" class="case-related__link">Ler case<span class="visually-hidden"> Salesforce CRM e RevOps</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">BI e Inteligência de Performance Comercial</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-bi-performance.html" class="case-related__link">Ler case<span class="visually-hidden"> BI e Inteligência de Performance Comercial</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Pedidos+, Sales Enablement</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-pedidos-plus.html" class="case-related__link">Ler case<span class="visually-hidden"> Pedidos+, Sales Enablement</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

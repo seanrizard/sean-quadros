@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: BI e Inteligência de Performance Comercial | Sean Avila Quadros</title>
+  <meta name="description" content="Camada analítica e aplicativo Performance Comercial no ecossistema Salesforce, com metas por vendedor, cliente e produto, cobertura de carteira e protótipo de 13 visões.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: BI e Inteligência de Performance Comercial | Sean Avila Quadros">
+  <meta property="og:description" content="Camada analítica e aplicativo Performance Comercial no ecossistema Salesforce, com metas por vendedor, cliente e produto, cobertura de carteira e protótipo de 13 visões.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>BI e Inteligência de Performance Comercial</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">RevOps e Sales Enablement</span>
+          <span class="case-status case-status--prod">Em produção (evoluções em prototipação)</span>
+        </div>
+        <p class="lead">Evolução da camada analítica comercial e do aplicativo Performance Comercial no contexto de RevOps e Salesforce, conectando metas, ritmo de carteira e UX para produtos analíticos corporativos.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Contexto CRM (nov/2026)</dt>
+            <dd class="case-fact__value">28.791 pedidos</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Operação de campo</dt>
+            <dd class="case-fact__value">59.978 visitas</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Usuários no CRM</dt>
+            <dd class="case-fact__value">170 ativos</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Protótipo de evolução</dt>
+            <dd class="case-fact__value">13 visões em HTML</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Painéis do BI de Performance Comercial">
+            <button type="button" role="tab" id="tab-bi-panel" aria-selected="true" aria-controls="bi-panel" class="console-tab active" data-target="bi-panel">Painel demonstrativo</button>
+            <button type="button" role="tab" id="tab-bi-dims" aria-selected="false" aria-controls="bi-dims" tabindex="-1" class="console-tab" data-target="bi-dims">Dimensões e indicadores</button>
+            <button type="button" role="tab" id="tab-bi-arch" aria-selected="false" aria-controls="bi-arch" tabindex="-1" class="console-tab" data-target="bi-arch">Evolução e protótipo</button>
+          </div>
+          <div class="console-viewport">
+            <div id="bi-panel" role="tabpanel" aria-labelledby="tab-bi-panel" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Performance Comercial, visão executiva demonstrativa</span>
+                <span class="console-view__note console-view__note--accent">Dados sintéticos</span>
+              </div>
+              <div class="console-bars">
+                <div>
+                  <div class="console-bar__head">
+                    <span>Atingimento de meta (vendido, simulado)</span>
+                    <span class="measured">84%</span>
+                  </div>
+                  <div class="console-bar__track">
+                    <div class="console-bar__fill" style="width: 84%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="console-bar__head">
+                    <span>Cobertura de carteira ativa (simulado)</span>
+                    <span class="measured">71%</span>
+                  </div>
+                  <div class="console-bar__track">
+                    <div class="console-bar__fill" style="width: 71%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="console-bar__head">
+                    <span>Contas prioritárias com ação no ciclo (simulado)</span>
+                    <span class="measured">62%</span>
+                  </div>
+                  <div class="console-bar__track">
+                    <div class="console-bar__fill" style="width: 62%;"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="console-view__foot">Valores simulados para ilustração de UX, sem exposição de receita, preços ou clientes.</p>
+            </div>
+            <div id="bi-dims" role="tabpanel" aria-labelledby="tab-bi-dims" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Taxonomia de indicadores comerciais</span>
+                <span class="console-view__note">Salesforce BI</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Descritivos</span>
+                  <p class="console-matrix__text">Vendido e faturado tratados como conceitos distintos, histórico de carteira e pedidos.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Comparativos</span>
+                  <p class="console-matrix__text">Metas por vendedor, cliente e produto, ritmo mensal e visitas versus pedidos.</p>
+                </div>
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Acionáveis</span>
+                  <p class="console-matrix__text">Clientes sem compra ou sem atividade e lacunas de cobertura de carteira.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Controle por hierarquia e respeito rigoroso à granularidade da fonte disponível.</p>
+            </div>
+            <div id="bi-arch" role="tabpanel" aria-labelledby="tab-bi-arch" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Protótipo HTML e arquitetura em estudo</span>
+                <span class="console-view__note">Planejamento técnico</span>
+              </div>
+              <dl class="console-kv">
+                <div class="console-kv__row">
+                  <dt>Protótipo navegável (HTML)</dt>
+                  <dd>13 visões com filtros, detalhamentos e exportação</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Validação do protótipo</dt>
+                  <dd>Testado sem erros de JavaScript sobre dados sintéticos</dd>
+                </div>
+                <div class="console-kv__row">
+                  <dt>Alternativa ao Excel (em estudo)</dt>
+                  <dd>Next.js, PostgreSQL, origem SQL, atualização 2x/dia e controle por hierarquia</dd>
+                </div>
+              </dl>
+              <p class="console-view__foot">Planejamento técnico em estudo; não corresponde à stack implantada em produção.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em produção (aplicação e acompanhamento comercial existentes, com evoluções em prototipação).</strong> Atuo na evolução do BI comercial e na tradução de necessidades de gestão em indicadores, experiências de navegação e protótipos analíticos.</p>
+            <p>O aplicativo <strong>Performance Comercial</strong> integra o contexto de RevOps e Salesforce com trabalho multidisciplinar de operação, dados e entrega. Os protótipos de interface e análises de evolução desenvolvidos com apoio de IA são estudos de UX e produto, distintos das versões implantadas.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>Consolidar a leitura de performance comercial em um ambiente acessível a vendedores e gestores, reduzindo a dependência de visões fragmentadas e planilhas.</p>
+            <p>Além de acompanhar resultados passados, a gestão precisa identificar rapidamente clientes que exigem atenção, entender desvios de metas e direcionar o esforço comercial com clareza.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Aplicativo Performance Comercial:</strong> Acompanhamento no contexto do Salesforce com metas por vendedor, cliente e produto, vendas e histórico de carteira.</li>
+              <li><strong>Cobertura analítica:</strong> Definição e evolução de visões sobre pedidos, visitas, metas, vendas e faturamento, clientes sem compra ou sem atividade e cobertura de carteira.</li>
+              <li><strong>Filtros e níveis de gestão:</strong> Recortes por período, frente de negócio, vendedor e dimensões compatíveis com cada nível hierárquico.</li>
+              <li><strong>Prototipação prévia em HTML:</strong> Protótipo navegável de Gestão Comercial com <strong>13 visões</strong>, filtros, detalhamentos e exportação para validar hierarquia de informação e interação antes da implementação corporativa.</li>
+              <li><strong>Estudo de arquitetura alternativa ao Excel:</strong> Planejamento técnico avaliando Next.js, PostgreSQL, origem em base comercial SQL, atualização planejada duas vezes ao dia e controle de acesso por vendedor e hierarquia (em estudo, não em produção).</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>A modelagem diferencia <strong>indicadores descritivos, comparativos e acionáveis</strong>. A meta nunca é lida isoladamente: histórico, ritmo comercial e estado da carteira contextualizam os desvios. Da mesma forma, <strong>vendido e faturado</strong> são tratados como conceitos distintos para evitar leituras ambíguas.</p>
+            <p>A organização por usuário e hierarquia evita sobrecarga visual e protege informações fora do escopo de cada perfil. Nos protótipos, cada análise respeita rigorosamente a granularidade da fonte disponível, visitas, sell-out, margem e forecast ponderado não são calculados quando a base subjacente não fornece esses dados.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e contexto operacional</h2>
+          <div class="case-block__body">
+            <p>Em novembro de 2026, o contexto operacional geral do Salesforce registrava <strong>28.791 pedidos</strong>, <strong>59.978 visitas</strong> e <strong>170 usuários no CRM</strong>, números que refletem toda a operação Salesforce, e não ganhos atribuíveis isoladamente ao aplicativo de BI.</p>
+            <p>Na frente de evolução de produto, o protótipo navegável de Gestão Comercial em HTML entregou <strong>13 visões</strong> testadas sem erros de JavaScript sobre dados sintéticos. O objetivo das evoluções é melhorar o diagnóstico comercial, acelerar a priorização de carteira e reduzir consolidações manuais; não há ganho quantitativo de produtividade validado atribuído ao app.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">Inteligência Comercial Proativa com IA</span>
+            <span class="case-related__pillar">AI e Commercial Intelligence</span>
+            <a href="case-ia-comercial.html" class="case-related__link">Ler case<span class="visually-hidden"> Inteligência Comercial Proativa com IA</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Inteligência Territorial, Salesforce Maps</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-salesforce-maps.html" class="case-related__link">Ler case<span class="visually-hidden"> Inteligência Territorial, Salesforce Maps</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Salesforce CRM e RevOps</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-salesforce.html" class="case-related__link">Ler case<span class="visually-hidden"> Salesforce CRM e RevOps</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>

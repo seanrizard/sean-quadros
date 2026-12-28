@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Case: ABM, Segmentação e Reativação B2B | Sean Avila Quadros</title>
+  <meta name="description" content="Segmentação B2B entre distribuidores, compradores diretos e indiretos, campanha de reativação individualizada por vendedor e estruturação de ABM e Lead Scoring no Salesforce.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sean Avila Quadros">
+  <meta property="og:title" content="Case: ABM, Segmentação e Reativação B2B | Sean Avila Quadros">
+  <meta property="og:description" content="Segmentação B2B entre distribuidores, compradores diretos e indiretos, campanha de reativação individualizada por vendedor e estruturação de ABM e Lead Scoring no Salesforce.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SFSTCGSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2SFSTCGSEB');
+  </script>
+
+  <!-- Console Theme Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="case.css?v=20261228">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <nav aria-label="Principal" class="nav-pill">
+      <a href="index.html" class="nav-brand">Sean Avila Quadros</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#services">Serviços</a>
+        <a class="nav-link" href="index.html#portfolio">Cases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn--nav">Contato</a>
+        <button id="mobileMenuBtn" type="button" class="nav-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <nav id="mobileMenu" aria-label="Menu mobile" class="mobile-nav" hidden>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#services">Serviços</a></li>
+        <li><a href="index.html#portfolio">Cases</a></li>
+        <li><a href="index.html#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="case-main">
+    <div class="container">
+      <a href="index.html#portfolio" class="case-back">Voltar ao portfólio</a>
+
+      <header class="case-head">
+        <h1>ABM, Segmentação e Reativação B2B</h1>
+        <div class="case-head__meta">
+          <span class="case-head__pillar">AI e Commercial Intelligence</span>
+          <span class="case-status case-status--dev">Em desenvolvimento (reativação entregue)</span>
+        </div>
+        <p class="lead">Lógica de segmentação B2B desenhada para os diferentes canais da indústria (distribuidores, compradores diretos e compradores indiretos), automação de reativação individualizada por vendedor e estruturação de ABM, Lead Scoring e cobertura de portfólio.</p>
+      </header>
+
+      <dl class="case-facts" aria-label="Resumo técnico do projeto">
+          <div class="case-fact">
+            <dt class="case-fact__label">Públicos B2B</dt>
+            <dd class="case-fact__value">3 trilhas de canal</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Entrega realizada</dt>
+            <dd class="case-fact__value">Reativação por vendedor</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Em estruturação</dt>
+            <dd class="case-fact__value">ABM, Scoring e SDR</dd>
+          </div>
+          <div class="case-fact">
+            <dt class="case-fact__label">Ecossistema</dt>
+            <dd class="case-fact__value">Sales e Marketing Cloud</dd>
+          </div>
+      </dl>
+
+      <section class="console-section" aria-label="Visão visual e técnica">
+        <div class="console-panel">
+          <div class="console-tabs" role="tablist" aria-label="Matriz de segmentação e fluxo de reativação B2B">
+            <button type="button" role="tab" id="tab-abm-matrix" aria-selected="true" aria-controls="abm-matrix" class="console-tab active" data-target="abm-matrix">Matriz de 3 públicos B2B</button>
+            <button type="button" role="tab" id="tab-abm-react" aria-selected="false" aria-controls="abm-react" tabindex="-1" class="console-tab" data-target="abm-react">Fluxo de reativação</button>
+            <button type="button" role="tab" id="tab-abm-roadmap" aria-selected="false" aria-controls="abm-roadmap" tabindex="-1" class="console-tab" data-target="abm-roadmap">Entregue vs. em estruturação</button>
+          </div>
+          <div class="console-viewport">
+            <div id="abm-matrix" role="tabpanel" aria-labelledby="tab-abm-matrix" class="console-view">
+              <div class="console-view__head">
+                <span class="console-view__title">Segmentação por modelo de canal B2B</span>
+                <span class="console-view__note">Evidência de compra</span>
+              </div>
+              <div class="console-matrix">
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Distribuidores (dentais)</span>
+                  <p class="console-matrix__text">Análise por características da conta, histórico de pedidos e cobertura de portfólio.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Compradores diretos</span>
+                  <p class="console-matrix__text">Segmentação por histórico individual ou da conta, ritmo de compra e potencial de recompra.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Compradores indiretos</span>
+                  <p class="console-matrix__text">Relacionamento por perfil, interesses e engajamento, sem inferir compra quando não há dado de sell-out.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Distinção estrita entre identidade, engajamento digital e evidência real de compra.</p>
+            </div>
+            <div id="abm-react" role="tabpanel" aria-labelledby="tab-abm-react" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Reativação individualizada por vendedor</span>
+                <span class="console-view__note">Entrega realizada</span>
+              </div>
+              <div class="console-flow">
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 1</span>
+                  <span class="console-flow__name">Inatividade</span>
+                  <span class="console-flow__desc">Detecção de clientes inativos na carteira</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 2</span>
+                  <span class="console-flow__name">Segmentação</span>
+                  <span class="console-flow__desc">SQL e SFMC vinculam ao vendedor responsável</span>
+                </div>
+                <div class="console-flow__step console-flow__step--highlight">
+                  <span class="console-flow__index">Etapa 3</span>
+                  <span class="console-flow__name">Contexto</span>
+                  <span class="console-flow__desc">Entrega resumo do histórico do cliente</span>
+                </div>
+                <div class="console-flow__step">
+                  <span class="console-flow__index">Etapa 4</span>
+                  <span class="console-flow__name">Abordagem</span>
+                  <span class="console-flow__desc">Ação consultiva e acompanhamento no CRM</span>
+                </div>
+              </div>
+              <p class="console-view__foot">Priorização de contexto acionável para o vendedor em vez de disparo indiferenciado.</p>
+            </div>
+            <div id="abm-roadmap" role="tabpanel" aria-labelledby="tab-abm-roadmap" class="console-view hidden">
+              <div class="console-view__head">
+                <span class="console-view__title">Maturidade das iniciativas</span>
+                <span class="console-view__note console-view__note--accent">Programa em evolução</span>
+              </div>
+              <div class="console-matrix console-matrix--2">
+                <div class="console-matrix__col console-matrix__col--highlight">
+                  <span class="console-matrix__title">Já realizado</span>
+                  <p class="console-matrix__text">Campanha de reativação de inativos individualizada por vendedor, entregando resumo do histórico do cliente para apoiar a abordagem.</p>
+                </div>
+                <div class="console-matrix__col">
+                  <span class="console-matrix__title">Em estruturação</span>
+                  <p class="console-matrix__text">Programa amplo de ABM, personas, intenção, Lead Scoring, suporte a SDR, cobertura de portfólio e medição com grupos de controle.</p>
+                </div>
+              </div>
+              <p class="console-view__foot">Sem valores publicados de clientes recuperados, receita incremental ou uplift de campanha.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-narrative" aria-label="Detalhamento do projeto">
+        <article class="case-block">
+          <h2 class="case-block__title">Estágio e meu papel</h2>
+          <div class="case-block__body">
+            <p><strong>Em desenvolvimento (programa de ABM em estruturação, com automação de reativação já realizada).</strong> Atuei na definição da lógica de segmentação, na estruturação de iniciativas de relacionamento e reativação, na articulação com SDR e força de vendas e no desenho de indicadores de cobertura de portfólio.</p>
+            <p>A estratégia envolve trabalho conjunto entre RevOps, marketing e operação comercial e não representa a implantação integral de um programa completo de ABM.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">O desafio</h2>
+          <div class="case-block__body">
+            <p>A indústria opera com públicos B2B que possuem relações comerciais distintas: distribuidores especializados (dentais), profissionais que compram por intermédio desses distribuidores e profissionais que compram diretamente da indústria.</p>
+            <p>Aplicar o mesmo funil, os mesmos critérios de propensão e as mesmas métricas a todos gera segmentações imprecisas e atribuição indevida de compras sem evidência suficiente.</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Arquitetura e solução técnica</h2>
+          <div class="case-block__body">
+            <ul>
+              <li><strong>Base de relacionamento:</strong> Salesforce Sales Cloud para contas, contatos, leads, pedidos, vendedores responsáveis e histórico comercial; Marketing Cloud Engagement, Data Extensions, SQL, Automation Studio e jornadas para segmentação e relacionamento.</li>
+              <li><strong>Distribuidores (dentais):</strong> Segmentação orientada por características da conta, histórico de pedidos e cobertura de portfólio.</li>
+              <li><strong>Compradores diretos:</strong> Segmentação baseada em histórico individual ou da conta, ritmo de compra e potencial de recompra.</li>
+              <li><strong>Compradores indiretos:</strong> Relacionamento orientado por perfil, interesses e engajamento, evitando inferir transações finais quando não existe dado de sell-out.</li>
+              <li><strong>Reativação individualizada:</strong> Automação por vendedor entregando o contexto resumido do histórico do cliente para apoiar a abordagem comercial.</li>
+              <li><strong>Evoluções planejadas:</strong> Personas, intenção, Lead Scoring, suporte estruturado a SDR e identificação de lacunas de cobertura do portfólio.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Decisões técnicas e diferenciais</h2>
+          <div class="case-block__body">
+            <p>O desenho separa rigorosamente <strong>identidade, relacionamento e evidência de compra</strong>. Uma conta distribuidora demanda leitura distinta da pessoa que consome o produto, e engajamento digital nunca é confundido com compra confirmada.</p>
+            <p>Na reativação, a automação prioriza municiar o responsável pela carteira com contexto acionável, em vez de depender apenas de disparos genéricos. Para mensurar o efeito incremental de futuras iniciativas, foi discutida a comparação com grupos de controle (ainda não aplicada ou confirmada).</p>
+          </div>
+        </article>
+        <article class="case-block">
+          <h2 class="case-block__title">Resultados e impacto esperado</h2>
+          <div class="case-block__body">
+            <p>A campanha de reativação individualizada por vendedor é uma entrega já realizada; o programa mais amplo de ABM, Lead Scoring e expansão de portfólio permanece em estruturação.</p>
+            <p>O impacto esperado é qualificar a gestão de carteira, aumentar a relevância das abordagens comerciais e identificar oportunidades de recompra e expansão. Não há números públicos validados de clientes recuperados, receita incremental, taxa de recompra ou uplift de campanha.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-related" aria-label="Cases relacionados">
+        <div class="case-related__head">
+          <h2 class="case-related__title">Cases relacionados</h2>
+        </div>
+        <div class="case-related__list">
+          <div class="case-related__row">
+            <span class="case-related__name">Inteligência Comercial Proativa com IA</span>
+            <span class="case-related__pillar">AI e Commercial Intelligence</span>
+            <a href="case-ia-comercial.html" class="case-related__link">Ler case<span class="visually-hidden"> Inteligência Comercial Proativa com IA</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">Arquitetura de Dados e Resolução de Identidade</span>
+            <span class="case-related__pillar">Data e Marketing Engineering</span>
+            <a href="case-arquitetura-dados-sfmc.html" class="case-related__link">Ler case<span class="visually-hidden"> Arquitetura de Dados e Resolução de Identidade</span></a>
+          </div>
+          <div class="case-related__row">
+            <span class="case-related__name">BI e Inteligência de Performance Comercial</span>
+            <span class="case-related__pillar">RevOps e Sales Enablement</span>
+            <a href="case-bi-performance.html" class="case-related__link">Ler case<span class="visually-hidden"> BI e Inteligência de Performance Comercial</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Sean Avila Quadros</strong>
+        <p>Revenue Operations, Growth e Enablement, Engenharia de Marketing B2B e Salesforce CRM.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Cases</a></li>
+          <li><a href="index.html#contact">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Perfis</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/seanrizard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/seanrizard" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home.js?v=20261228c" defer></script>
+</body>
+</html>
